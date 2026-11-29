@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-27T13:56Z",
+ "updated": "2026-11-29T13:27Z",
  "status": {
   "publication": "ok (78)",
   "software": "ok (23)",
@@ -24,6 +24,17 @@
  },
  "items": [
   {
+   "type": "software",
+   "members": [
+    "Scott Jeffers"
+   ],
+   "title": "saturday-swmm Saturday-SWMM 0.58.0",
+   "summary": "Free web app for SWMM storm sewer models. Run OpenSWMM 6 or EPA SWMM 5 on your own computer.",
+   "where": "GitHub release",
+   "date": "2026-11-29",
+   "url": "https://github.com/scott-jeffers/saturday-swmm/releases/tag/v0.58.0"
+  },
+  {
    "type": "publication",
    "members": [
     "Elizabeth Fassman-Beck"
@@ -43,17 +54,6 @@
    "where": "GitHub",
    "date": "2026-11-25",
    "url": "https://github.com/dickinsonre/swmm5-xsect-lean"
-  },
-  {
-   "type": "software",
-   "members": [
-    "Scott Jeffers"
-   ],
-   "title": "saturday-swmm Saturday-SWMM 0.57.1",
-   "summary": "Free web app for SWMM storm sewer models. Run OpenSWMM 6 or EPA SWMM 5 on your own computer.",
-   "where": "GitHub release",
-   "date": "2026-11-24",
-   "url": "https://github.com/scott-jeffers/saturday-swmm/releases/tag/v0.57.1"
   },
   {
    "type": "software",
