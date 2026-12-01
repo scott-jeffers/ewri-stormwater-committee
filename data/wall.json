@@ -1,7 +1,7 @@
 {
- "updated": "2026-11-30T15:34Z",
+ "updated": "2026-12-01T22:43Z",
  "status": {
-  "publication": "ok (78)",
+  "publication": "ok (79)",
   "software": "ok (24)",
   "video": "ok (6)"
  },
@@ -33,6 +33,16 @@
    "where": "GitHub",
    "date": "2026-11-30",
    "url": "https://github.com/scott-jeffers/johns-house"
+  },
+  {
+   "type": "publication",
+   "members": [
+    "Ben Hodges"
+   ],
+   "title": "Advancing Numerical Algorithms for Flood-Wave Simulation: Introducing the SWMM5+ Model and Its Application in Large-Scale River Networks",
+   "where": "Water",
+   "date": "2026-11-29",
+   "url": "https://doi.org/10.3390/w18233006"
   },
   {
    "type": "software",
