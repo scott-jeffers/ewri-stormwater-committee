@@ -29,6 +29,17 @@ UA = "ewri-stormwater-wall/1.0 (+https://ewri-stormwater.org; mailto:contact@ewr
 TODAY = dt.date.today()
 MAX_ITEMS = 150
 IGNORE_REPOS = {"scott-jeffers/ewri-stormwater-committee"}
+# Used when a person has "github_filter": "water" in data/wall-sources.json:
+# only repos whose name, description or topics mention water-resources terms are shown.
+WATER_TERMS = re.compile(
+    r"swmm|epanet|storm|water|hydro|hydraul|flood|rain|precip|drain|sewer|runoff|watershed|river|streamflow|stream ?(network|gage|gauge|channel|restoration|bank)|"
+    r"culvert|basin|catchment|infiltrat|bioretention|green.?infra|\blid\b|hec.?ras|\bicm\b|\binp\b|1d.?2d|"
+    r"tide|coastal|estuar|wetland|levee|\bdam\b|reservoir|groundwater|aquifer|irrigat|\bidf\b|atlas.?1[45]", re.I)
+
+
+def is_water_related(r):
+    text = " ".join([r.get("name") or "", r.get("description") or "", " ".join(r.get("topics") or [])])
+    return bool(WATER_TERMS.search(text.replace("-", " ").replace("_", " ")))
 SKIP_WORK_TYPES = {"peer-review", "erratum", "paratext", "retraction", "editorial", "letter", "other", "supplementary-materials", "dataset", "software"}
 
 
@@ -119,6 +130,10 @@ def github(cfg):
                         or name == (user or "").lower() or name.endswith(".github.io")
                         or r.get("full_name", "").lower() in IGNORE_REPOS)
         repos = [r for r in repos if worth_showing(r)]
+        if p.get("github_filter") == "water":
+            repos = [r for r in repos if is_water_related(r)]
+        hide = {x.lower() for x in p.get("hide_repos", [])}
+        repos = [r for r in repos if r.get("name", "").lower() not in hide]
         for r in repos:
             created = r["created_at"][:10]
             if dt.date.fromisoformat(created) >= since:
