@@ -1,5 +1,5 @@
 {
- "_readme": "People whose public work appears on the 'What members are up to' wall. openalex = OpenAlex author ID (openalex.org), github = GitHub username, repos = extra GitHub repos to watch for releases, youtube = YouTube channel ID. Remove a person to take them off the wall.",
+ "_readme": "People whose public work appears on the 'What members are up to' wall. openalex = OpenAlex author ID (openalex.org), github = GitHub username, repos = extra GitHub repos to watch for releases, youtube = YouTube channel ID. Remove a person to take them off the wall. github_filter = \"water\" shows only that person's water-resources repos. hide_repos = repo names to always leave off.",
  "lookback_days": {
   "publications": 540,
   "software": 365,
@@ -61,7 +61,9 @@
    "photo": "assets/img/members/scott-jeffers.jpg",
    "openalex": "A5075476515",
    "github": "scott-jeffers",
-   "youtube": "UCpaUgk0PiQQbK3miRdAfMvA"
+   "youtube": "UCpaUgk0PiQQbK3miRdAfMvA",
+   "github_filter": "water",
+   "hide_repos": []
   },
   {
    "member": "Bill Lucas",
