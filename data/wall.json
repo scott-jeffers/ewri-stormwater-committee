@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-02T06:35Z",
+ "updated": "2026-12-03T03:54Z",
  "status": {
   "publication": "ok (79)",
   "software": "ok (23)",
-  "video": "ok (6)"
+  "video": "ok (8)"
  },
  "photos": {
   "David Sample": "assets/img/members/sample.jpg",
@@ -24,6 +24,39 @@
  },
  "items": [
   {
+   "type": "software",
+   "members": [
+    "Scott Jeffers"
+   ],
+   "title": "saturday-swmm Saturday-SWMM 0.61.0",
+   "summary": "Free web app for SWMM storm sewer models. Run OpenSWMM 6 or EPA SWMM 5 on your own computer.",
+   "where": "GitHub release",
+   "date": "2026-12-02",
+   "url": "https://github.com/scott-jeffers/saturday-swmm/releases/tag/v0.61.0"
+  },
+  {
+   "type": "video",
+   "members": [
+    "Scott Jeffers"
+   ],
+   "title": "Webinar Highlights - Let the AI Click the Buttons – Water Resources Engineering in the Age of AI",
+   "where": "Anthropocene Engineering",
+   "date": "2026-12-02",
+   "url": "https://www.youtube.com/watch?v=EF4FPONxwUs",
+   "thumb": "https://i.ytimg.com/vi/EF4FPONxwUs/mqdefault.jpg"
+  },
+  {
+   "type": "video",
+   "members": [
+    "Scott Jeffers"
+   ],
+   "title": "Live Webinar: Let the AI Click the Buttons – Water Resources Engineering in the Age of AI",
+   "where": "Anthropocene Engineering",
+   "date": "2026-12-02",
+   "url": "https://www.youtube.com/watch?v=Yjr4qfZB2dw",
+   "thumb": "https://i.ytimg.com/vi/Yjr4qfZB2dw/mqdefault.jpg"
+  },
+  {
    "type": "publication",
    "members": [
     "Ben Hodges"
@@ -32,17 +65,6 @@
    "where": "Water",
    "date": "2026-11-29",
    "url": "https://doi.org/10.3390/w18233006"
-  },
-  {
-   "type": "software",
-   "members": [
-    "Scott Jeffers"
-   ],
-   "title": "saturday-swmm Saturday-SWMM 0.58.0",
-   "summary": "Free web app for SWMM storm sewer models. Run OpenSWMM 6 or EPA SWMM 5 on your own computer.",
-   "where": "GitHub release",
-   "date": "2026-11-29",
-   "url": "https://github.com/scott-jeffers/saturday-swmm/releases/tag/v0.58.0"
   },
   {
    "type": "publication",
