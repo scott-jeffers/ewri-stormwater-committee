@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-03T03:54Z",
+ "updated": "2026-12-04T05:17Z",
  "status": {
   "publication": "ok (79)",
   "software": "ok (23)",
-  "video": "ok (8)"
+  "video": "ok (7)"
  },
  "photos": {
   "David Sample": "assets/img/members/sample.jpg",
@@ -1143,17 +1143,6 @@
    "where": "Sustainable Cities and Society",
    "date": "2025-06-25",
    "url": "https://doi.org/10.1016/j.scs.2025.106578"
-  },
-  {
-   "type": "video",
-   "members": [
-    "Robert Dickinson"
-   ],
-   "title": "HW_SW_TABLE_RUBY_ALL_TABLE_READER",
-   "where": "Robert Dickinson",
-   "date": "2025-06-11",
-   "url": "https://www.youtube.com/watch?v=l6bh8J8oXyw",
-   "thumb": "https://i.ytimg.com/vi/l6bh8J8oXyw/mqdefault.jpg"
   }
  ]
 }
