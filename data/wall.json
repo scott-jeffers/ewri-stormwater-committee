@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T05:17Z",
+ "updated": "2026-12-05T13:25Z",
  "status": {
   "publication": "ok (79)",
   "software": "ok (23)",
@@ -1088,7 +1088,7 @@
    "members": [
     "David Sample"
    ],
-   "title": "Coupling SWAT + and SWMM Models to Quantify Streamflow in Mixed Rural–Urban Watersheds",
+   "title": "Coupling SWAT+ and SWMM Models to Quantify Streamflow in Mixed Rural–Urban Watersheds",
    "where": "Hydrological Processes",
    "date": "2025-07-29",
    "url": "https://doi.org/10.1002/hyp.70218"
