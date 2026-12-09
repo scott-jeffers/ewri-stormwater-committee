@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-08T15:34Z",
+ "updated": "2026-12-09T17:58Z",
  "status": {
-  "publication": "ok (79)",
+  "publication": "ok (80)",
   "software": "ok (23)",
   "video": "ok (7)"
  },
@@ -28,11 +28,11 @@
    "members": [
     "Scott Jeffers"
    ],
-   "title": "saturday-swmm Saturday-SWMM 0.62.0",
+   "title": "saturday-swmm Saturday-SWMM 0.64.0",
    "summary": "Free web app for SWMM storm sewer models. Run OpenSWMM 6 or EPA SWMM 5 on your own computer.",
    "where": "GitHub release",
-   "date": "2026-12-08",
-   "url": "https://github.com/scott-jeffers/saturday-swmm/releases/tag/v0.62.0"
+   "date": "2026-12-09",
+   "url": "https://github.com/scott-jeffers/saturday-swmm/releases/tag/v0.64.0"
   },
   {
    "type": "video",
@@ -1092,6 +1092,16 @@
    "where": "Hydrological Processes",
    "date": "2025-07-29",
    "url": "https://doi.org/10.1002/hyp.70218"
+  },
+  {
+   "type": "publication",
+   "members": [
+    "Ben Hodges"
+   ],
+   "title": "Impacts of rainfall spatiotemporal variability on pressurized flow conditions in urban drainage systems",
+   "where": "Journal of Hydrology",
+   "date": "2025-07-26",
+   "url": "https://doi.org/10.1016/j.jhydrol.2025.133874"
   },
   {
    "type": "publication",
