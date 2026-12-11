@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-09T17:58Z",
+ "updated": "2026-12-11T20:58Z",
  "status": {
-  "publication": "ok (80)",
+  "publication": "ok (79)",
   "software": "ok (23)",
-  "video": "ok (7)"
+  "video": "ok (8)"
  },
  "photos": {
   "David Sample": "assets/img/members/sample.jpg",
@@ -23,6 +23,17 @@
   "Robert Traver": "assets/img/members/traver.jpg"
  },
  "items": [
+  {
+   "type": "video",
+   "members": [
+    "Scott Jeffers"
+   ],
+   "title": "Saturday SWMM demo - Alpha Release",
+   "where": "Anthropocene Engineering",
+   "date": "2026-12-11",
+   "url": "https://www.youtube.com/watch?v=yvVkGKawK3I",
+   "thumb": "https://i.ytimg.com/vi/yvVkGKawK3I/mqdefault.jpg"
+  },
   {
    "type": "software",
    "members": [
@@ -796,16 +807,6 @@
     "Bridget Wadzuk"
    ],
    "title": "A Machine Learning Framework for Predicting Ponding Duration Across Green Stormwater Infrastructure Systems",
-   "where": "SSRN Electronic Journal",
-   "date": "2026-01-01",
-   "url": "https://doi.org/10.2139/ssrn.7235188"
-  },
-  {
-   "type": "publication",
-   "members": [
-    "Bridget Wadzuk"
-   ],
-   "title": "A Machine Learning Framework for Predicting Ponding Duration Across Green Stormwater Infrastructure Systems to Support Performance Assessment and Management",
    "where": "SSRN Electronic Journal",
    "date": "2026-01-01",
    "url": "https://doi.org/10.2139/ssrn.7585064"
