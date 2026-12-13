@@ -149,6 +149,23 @@
     draw(); show(null);
     return { mark: mark };
   }
+  // Keep the list from turning into one person's feed: when the same name comes up
+  // more than twice in a row, show two and fold the rest behind a "more from" toggle.
+  function folded(list) {
+    var out = '', i = 0;
+    while (i < list.length) {
+      var who = list[i].members.join(', '), j = i;
+      while (j < list.length && list[j].members.join(', ') === who) j++;
+      var run = list.slice(i, j);
+      out += run.slice(0, 2).map(row).join('');
+      if (run.length > 2) {
+        var n = run.length - 2;
+        out += '<details class="fold"><summary>' + n + ' more from ' + esc(who) + '</summary>' + run.slice(2).map(row).join('') + '</details>';
+      }
+      i = j;
+    }
+    return out;
+  }
   function diverse(items, n) {
     var picked = [], used = {}, rest = [];
     items.forEach(function (it) { var m = it.members[0]; if (picked.length < n && !used[m]) { used[m] = 1; picked.push(it); } else rest.push(it); });
@@ -184,7 +201,7 @@
           var list = items.filter(function (i) {
             return (st.type === 'all' || i.type === st.type) && (st.member === 'all' || i.members.indexOf(st.member) > -1) && (!st.week || key(monday(parse(i.date))) === st.week);
           });
-          feed.innerHTML = list.length ? list.map(row).join('') : '<p class="empty">Nothing matches these filters. Clear them to see everything.</p>';
+          feed.innerHTML = list.length ? (st.member === 'all' ? folded(list) : list.map(row).join('')) : '<p class="empty">Nothing matches these filters. Clear them to see everything.</p>';
           count.textContent = list.length + (list.length === 1 ? ' item' : ' items') + (st.week ? ' in the week of ' + fmtY(parse(st.week)) : '');
           chips.forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-type') === st.type ? 'true' : 'false'); });
           clear.hidden = st.type === 'all' && st.member === 'all' && !st.week;

@@ -1,5 +1,5 @@
 {
- "_readme": "People whose public work appears on the 'What members are up to' wall. openalex = OpenAlex author ID (openalex.org), github = GitHub username, repos = extra GitHub repos to watch for releases, youtube = YouTube channel ID. Remove a person to take them off the wall. github_filter = \"water\" shows only that person's water-resources repos. hide_repos = repo names to always leave off.",
+ "_readme": "People whose public work appears on the 'What members are up to' wall. openalex = OpenAlex author ID (openalex.org), github = GitHub username, repos = extra GitHub repos to watch for releases, youtube = YouTube channel ID. Remove a person to take them off the wall. github_filter = \"water\" shows only that person's water-resources repos. hide_repos = repo names to always leave off. github_orgs = GitHub organizations the person maintains (their public repos and releases count as that person's). prereleases = true also shows alpha/beta releases; releases_per_repo = how many recent releases per repo (default 1). youtube can be a channel ID, an @handle or a channel URL, or a list of them.",
  "lookback_days": {
   "publications": 540,
   "software": 365,
@@ -130,10 +130,12 @@
   {
    "member": "Caleb Buahin",
    "github": "cbuahin",
-   "repos": [
-    "hydrocouple/openswmm.engine"
+   "github_orgs": [
+    "hydrocouple"
    ],
-   "github_filter": "water"
+   "github_filter": "water",
+   "prereleases": true,
+   "releases_per_repo": 3
   }
  ]
 }
