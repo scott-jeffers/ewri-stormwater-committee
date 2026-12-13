@@ -42,13 +42,15 @@
   function streamlines(box) {
     var host = box.querySelector('.flow');
     if (!host) return;
+    var mode = box.getAttribute('data-mobile') || 'navy';
+    if (box.classList.contains('hero')) box.classList.add('m-' + mode);
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var drawn = false, lastW = 0;
     function render() {
       var W = host.clientWidth, H = host.clientHeight;
       if (!W || !H || W === lastW) return;
       lastW = W;
-      var hr = host.getBoundingClientRect(), cx, cy, a, b, warp = 1;
+      var hr = host.getBoundingClientRect(), cx, cy, a, b, warp = 1, orient = 'v', crop = 0;
       if (host.getAttribute('data-around') === 'edge') {
         cx = -H * 0.15; cy = H * 0.55; a = b = H * 0.62;
       } else {
@@ -60,14 +62,35 @@
           // Phones and small tablets: the text fills the width, so the lines wrap a rounded
           // rectangle hugging it (an ellipse flow with the vertical axis warped) instead of
           // a wide ellipse that would push every line off screen.
-          var vl = -W * 0.7, vr = R - hr.left + 12;
-          cx = (vl + vr) / 2; a = (vr - vl) / 2; b = (B - T) / 2 * 1.25 + 14; warp = 4;
+          if (mode === 'sweep') {
+            var vl = -W * 0.7, vr = R - hr.left + 12;
+            cx = (vl + vr) / 2; a = (vr - vl) / 2; b = (B - T) / 2 * 1.25 + 14; warp = 4;
+          } else {
+            // A straight crop of the desktop hero: the 1440px layout's flow (text block 680 x 688,
+            // circle radius ~503 around its centre), scaled evenly to this text height and lined up
+            // with the text's right edge. Lines keep the desktop's shape and are simply cut off.
+            crop = (B - T) / 688;
+            a = b = 503 * crop; cx = (R - hr.left) - 340 * crop;
+          }
         } else {
           a = (R - L) / 2 * 1.42 + 18; b = (B - T) / 2 * 1.42 + 18;
         }
       }
-      var gap = W < 700 ? 12 : 15, out = '';
-      for (var x0 = gap / 2; x0 < W; x0 += gap) {
+      var gap = crop ? 15 * crop : (W < 700 ? 12 : 15), out = '';
+      if (orient === 'h') {
+        for (var y0 = gap / 2; y0 < H; y0 += gap) {
+          var Y0 = (y0 - cy) / b;
+          if (Math.abs(Y0) < 0.035) continue;
+          var dh = '';
+          for (var xx = -12; xx <= W + 12; xx += 5) {
+            var yy = cy + solve(Y0, (xx - cx) / a) * b;
+            dh += (dh ? 'L' : 'M') + xx + ' ' + yy.toFixed(1);
+          }
+          var th = y0 / H;
+          out += '<path d="' + dh + '" stroke="' + rampAt(th) + '" stroke-width="' + (2.6 - 1.2 * th).toFixed(2) + '" stroke-opacity="0.9"/>';
+        }
+      }
+      for (var x0 = gap / 2; orient === 'v' && x0 < W; x0 += gap) {
         var X0 = (x0 - cx) / a;
         if (Math.abs(X0) < 0.035) continue;
         var d = '';
@@ -77,7 +100,7 @@
           var x = cx + solve(X0, Y) * a;
           d += (d ? 'L' : 'M') + x.toFixed(1) + ' ' + y;
         }
-        var tt = x0 / W;
+        var tt = crop ? Math.min(1, Math.max(0, (660 + (x0 - cx) / crop) / 1440)) : x0 / W;
         out += '<path d="' + d + '" stroke="' + rampAt(tt) + '" stroke-width="' + (3.1 - 1.7 * tt).toFixed(2) + '" stroke-opacity="0.9"/>';
       }
       host.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true" focusable="false">' + out + '</svg>';

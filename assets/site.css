@@ -404,3 +404,19 @@ p { margin: 0 0 1em; }
 .ink .span { background: var(--aqua); }
 .ink .span b { color: #fff; }
 @media (max-width: 760px) { .ink .track { background: none; } .ink .span { background: none; } .ink .span b { color: #8fdcf2; } }
+
+/* ---------- Phone hero variants ---------- */
+@media (max-width: 859px) {
+  .hero.m-navy { background: var(--ink); }
+  .hero.m-navy h1 { color: #fff; }
+  .hero.m-navy .org { color: #8fdcf2; }
+  .hero.m-navy .lead, .hero.m-navy .facts { color: var(--on-ink); }
+  .hero.m-navy .facts b, .hero.m-navy .facts strong { color: #fff; }
+  .hero.m-navy .btn-ink { background: #fff; color: var(--ink); }
+  .hero.m-navy .btn-line { color: #fff; border-color: rgba(255,255,255,.6); }
+}
+@media (max-width: 859px) {
+  .hero.m-navy { padding: 150px 0 150px; }
+  .hero.m-navy > .wrap { padding-right: 23vw; }
+  .hero.m-navy h1 { font-size: min(9.4vw, 60px); }
+}
