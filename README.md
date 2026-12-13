@@ -9,11 +9,11 @@ It is a plain static site — HTML, one stylesheet, one small script. No build s
 
 | Path | What it is |
 |---|---|
-| `index.html` | Home page (about, events, initiatives, resources, meeting notes, people, join) |
+| `index.html` | Home page (about, events, initiatives, resources, people, join) |
 | `activity.html` | Member activity: weekly chart and filterable list from `data/wall.json` |
 | `Initiatives/` | One page per task committee + `template.html` for new ones (see `Initiatives/README.md`) |
 | `Resources/data-sources.html` | Curated data sources for modeling |
-| `MeetingNotes/` | One page per committee meeting |
+| `MeetingNotes/` | `index.html` lists every meeting; one page per committee meeting |
 | `assets/site.css` | All styles (brand colors and fonts are CSS variables at the top) |
 | `assets/site.js` | Mobile menu, the streamline hero drawing, and the member activity chart and list (reads `data/wall.json`) |
 | `assets/icons.svg` | Icon sprite — use with `<svg class="icon"><use href="assets/icons.svg#i-NAME"></use></svg>` |
@@ -24,7 +24,7 @@ It is a plain static site — HTML, one stylesheet, one small script. No build s
 
 ## Common edits
 
-- **Add meeting notes:** copy `MeetingNotes/2026-02-12-meeting-notes.html`, edit, then add an `<a class="note">` row at the top of the `#notes` section of `index.html`.
+- **Add meeting notes:** copy `MeetingNotes/2026-02-12-meeting-notes.html`, edit, then add an `<a class="note">` row at the top of `MeetingNotes/index.html`.
 - **Add/update an event:** copy an `<div class="ev">` row in the `#events` section of `index.html`. The bar's `left` is the start date's day-of-year ÷ 365 as a percent, and `width` is the event length the same way (add class `late` to the span for events after about October so the label sits on the left).
 - **Add a member photo:** square JPG, ~480px, into `assets/img/members/` (lowercase file name).
 
