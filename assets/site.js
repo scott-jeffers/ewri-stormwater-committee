@@ -60,7 +60,8 @@
           // Phones and small tablets: the text fills the width, so the lines wrap a rounded
           // rectangle hugging it (an ellipse flow with the vertical axis warped) instead of
           // a wide ellipse that would push every line off screen.
-          a = Math.min((R - L) / 2 + 9, cx - 4); b = (B - T) / 2 * 1.2 + 14; warp = 6;
+          var vl = -W * 0.7, vr = R - hr.left + 12;
+          cx = (vl + vr) / 2; a = (vr - vl) / 2; b = (B - T) / 2 * 1.25 + 14; warp = 4;
         } else {
           a = (R - L) / 2 * 1.42 + 18; b = (B - T) / 2 * 1.42 + 18;
         }
