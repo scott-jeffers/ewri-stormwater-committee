@@ -126,6 +126,14 @@
   {
    "member": "Thomas Walski",
    "openalex": "A5078073019"
+  },
+  {
+   "member": "Caleb Buahin",
+   "github": "cbuahin",
+   "repos": [
+    "hydrocouple/openswmm.engine"
+   ],
+   "github_filter": "water"
   }
  ]
 }
