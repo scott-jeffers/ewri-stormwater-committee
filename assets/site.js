@@ -42,13 +42,15 @@
   function streamlines(box) {
     var host = box.querySelector('.flow');
     if (!host) return;
+    var mode = box.getAttribute('data-mobile') || 'navy';
+    if (box.classList.contains('hero')) box.classList.add('m-' + mode);
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var drawn = false, lastW = 0;
     function render() {
       var W = host.clientWidth, H = host.clientHeight;
       if (!W || !H || W === lastW) return;
       lastW = W;
-      var hr = host.getBoundingClientRect(), cx, cy, a, b, warp = 1;
+      var hr = host.getBoundingClientRect(), cx, cy, a, b, warp = 1, orient = 'v';
       if (host.getAttribute('data-around') === 'edge') {
         cx = -H * 0.15; cy = H * 0.55; a = b = H * 0.62;
       } else {
@@ -60,14 +62,32 @@
           // Phones and small tablets: the text fills the width, so the lines wrap a rounded
           // rectangle hugging it (an ellipse flow with the vertical axis warped) instead of
           // a wide ellipse that would push every line off screen.
-          var vl = -W * 0.7, vr = R - hr.left + 12;
-          cx = (vl + vr) / 2; a = (vr - vl) / 2; b = (B - T) / 2 * 1.25 + 14; warp = 4;
+          if (mode === 'sweep') {
+            var vl = -W * 0.7, vr = R - hr.left + 12;
+            cx = (vl + vr) / 2; a = (vr - vl) / 2; b = (B - T) / 2 * 1.25 + 14; warp = 4;
+          } else {
+            // Same rule as desktop: an ellipse that just clears the corners of the text block.
+            a = (R - L) / 2 * 1.42 + 8; b = (B - T) / 2 * 1.42 + 8;
+          }
         } else {
           a = (R - L) / 2 * 1.42 + 18; b = (B - T) / 2 * 1.42 + 18;
         }
       }
-      var gap = W < 700 ? 12 : 15, out = '';
-      for (var x0 = gap / 2; x0 < W; x0 += gap) {
+      var gap = W < 700 ? (mode === 'navy' ? 9 : 12) : 15, out = '';
+      if (orient === 'h') {
+        for (var y0 = gap / 2; y0 < H; y0 += gap) {
+          var Y0 = (y0 - cy) / b;
+          if (Math.abs(Y0) < 0.035) continue;
+          var dh = '';
+          for (var xx = -12; xx <= W + 12; xx += 5) {
+            var yy = cy + solve(Y0, (xx - cx) / a) * b;
+            dh += (dh ? 'L' : 'M') + xx + ' ' + yy.toFixed(1);
+          }
+          var th = y0 / H;
+          out += '<path d="' + dh + '" stroke="' + rampAt(th) + '" stroke-width="' + (2.6 - 1.2 * th).toFixed(2) + '" stroke-opacity="0.9"/>';
+        }
+      }
+      for (var x0 = gap / 2; orient === 'v' && x0 < W; x0 += gap) {
         var X0 = (x0 - cx) / a;
         if (Math.abs(X0) < 0.035) continue;
         var d = '';
