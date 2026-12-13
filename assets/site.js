@@ -48,28 +48,32 @@
       var W = host.clientWidth, H = host.clientHeight;
       if (!W || !H || W === lastW) return;
       lastW = W;
-      var hr = host.getBoundingClientRect(), cx, cy, a, b, mark = box.querySelector('.flow-mark');
-      var narrow = W < 860 && mark;
+      var hr = host.getBoundingClientRect(), cx, cy, a, b, warp = 1;
       if (host.getAttribute('data-around') === 'edge') {
         cx = -H * 0.15; cy = H * 0.55; a = b = H * 0.62;
-      } else if (narrow) {
-        var mr = mark.getBoundingClientRect();
-        cx = mr.left - hr.left + mr.width / 2; cy = mr.top - hr.top + mr.height / 2;
-        a = b = mr.width * 0.78;
       } else {
         var el = box.querySelector(host.getAttribute('data-around') || '.hero-text'), L = 1e9, R = -1e9, T = 1e9, B = -1e9;
         Array.prototype.forEach.call(el.children, function (c) { var r = c.getBoundingClientRect(); if (!r.width) return; L = Math.min(L, r.left); R = Math.max(R, r.right); T = Math.min(T, r.top); B = Math.max(B, r.bottom); });
         if (L > R) { var t = el.getBoundingClientRect(); L = t.left; R = t.right; T = t.top; B = t.bottom; }
         cx = (L + R) / 2 - hr.left; cy = (T + B) / 2 - hr.top;
-        a = (R - L) / 2 * 1.42 + 18; b = (B - T) / 2 * 1.42 + 18;
+        if (W < 860) {
+          // Phones and small tablets: the text fills the width, so the lines wrap a rounded
+          // rectangle hugging it (an ellipse flow with the vertical axis warped) instead of
+          // a wide ellipse that would push every line off screen.
+          a = Math.min((R - L) / 2 + 9, cx - 4); b = (B - T) / 2 * 1.2 + 14; warp = 6;
+        } else {
+          a = (R - L) / 2 * 1.42 + 18; b = (B - T) / 2 * 1.42 + 18;
+        }
       }
       var gap = W < 700 ? 12 : 15, out = '';
       for (var x0 = gap / 2; x0 < W; x0 += gap) {
         var X0 = (x0 - cx) / a;
         if (Math.abs(X0) < 0.035) continue;
         var d = '';
-        for (var y = -12; y <= H + 12; y += 7) {
-          var x = cx + solve(X0, (y - cy) / b) * a;
+        for (var y = -12; y <= H + 12; y += (warp > 1 ? 4 : 7)) {
+          var Y = (y - cy) / b;
+          if (warp > 1) Y = (Y < 0 ? -1 : 1) * Math.pow(Math.abs(Y), warp);
+          var x = cx + solve(X0, Y) * a;
           d += (d ? 'L' : 'M') + x.toFixed(1) + ' ' + y;
         }
         var tt = x0 / W;

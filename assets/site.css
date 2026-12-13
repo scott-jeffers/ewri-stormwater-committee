@@ -386,11 +386,8 @@ p { margin: 0 0 1em; }
 @media print { .top, .foot, .flow, .aside { display: none !important; } body { font-size: 12pt; } }
 
 /* Phones: the lines flow around the committee mark above the headline */
-.flow-mark { display: none; }
-@media (max-width: 859px) {
-  .hero { padding-top: 292px; padding-bottom: 24px; }
-  .hero .flow { bottom: auto; height: 270px; }
-  .flow-mark { display: block; position: absolute; top: 92px; left: 50%; width: 76px; height: 76px; margin-left: -38px; z-index: 1; }
+
+@media (max-width: 859px) { .hero { padding: 104px 0 112px; } .hero > .wrap { padding-left: 32px; padding-right: 32px; } }
 }
 .ink a.btn-white, .ocean a.btn-white { color: var(--ink); }
 
