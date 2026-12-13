@@ -9,7 +9,8 @@ It is a plain static site — HTML, one stylesheet, one small script. No build s
 
 | Path | What it is |
 |---|---|
-| `index.html` | Home page (about, events, initiatives, member activity, resources, meeting notes, people, join) |
+| `index.html` | Home page (about, events, initiatives, resources, meeting notes, people, join) |
+| `activity.html` | Member activity: weekly chart and filterable list from `data/wall.json` |
 | `Initiatives/` | One page per task committee + `template.html` for new ones (see `Initiatives/README.md`) |
 | `Resources/data-sources.html` | Curated data sources for modeling |
 | `MeetingNotes/` | One page per committee meeting |

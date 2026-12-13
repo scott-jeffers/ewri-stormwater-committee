@@ -164,6 +164,16 @@ p { margin: 0 0 1em; }
 .feed { margin-top: 36px; border-top: 1px solid rgba(255,255,255,.4); }
 .item { display: grid; grid-template-columns: 110px 11px minmax(0, 190px) minmax(0, 1fr); gap: 20px; align-items: baseline; padding: 15px 0; border-bottom: 1px solid rgba(255,255,255,.12); text-decoration: none; color: var(--on-ink); }
 .ink a.item { color: var(--on-ink); }
+.fold { border-bottom: 1px solid rgba(255,255,255,.12); }
+.fold > summary { list-style: none; cursor: pointer; padding: 11px 0 11px 161px; font-size: 14.5px; font-weight: 600; color: #8fdcf2; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::before { content: "+"; display: inline-block; width: 1.1em; font-weight: 700; }
+.fold[open] > summary::before { content: "\2212"; }
+.fold > summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+.fold > summary:focus-visible { outline: 2px solid #8fdcf2; outline-offset: 2px; }
+.fold[open] > summary { border-bottom: 1px solid rgba(255,255,255,.12); }
+.fold > .item:last-child { border-bottom: 0; }
+@media (max-width: 760px) { .fold > summary { padding-left: 23px; } }
 .item:hover .t { color: #8fdcf2; text-decoration: underline; text-underline-offset: 3px; }
 .item time { font-size: 14px; color: var(--on-ink-muted); }
 .item i { width: 11px; height: 11px; border-radius: 2px; align-self: start; margin-top: 7px; }
@@ -383,3 +393,17 @@ p { margin: 0 0 1em; }
   .flow-mark { display: block; position: absolute; top: 92px; left: 50%; width: 76px; height: 76px; margin-left: -38px; z-index: 1; }
 }
 .ink a.btn-white, .ocean a.btn-white { color: var(--ink); }
+
+/* ---------- Conferences on navy ---------- */
+.ink .months { color: var(--on-ink-muted); }
+.ink .months ol { border-bottom-color: rgba(255,255,255,.55); }
+.ink .months li { border-left-color: rgba(255,255,255,.14); }
+.ink .ev { border-bottom-color: rgba(255,255,255,.12); }
+.ink .ev h3 a { color: #fff; }
+.ink .ev h3 a:hover { color: #8fdcf2; }
+.ink .ev .meta, .ink .past { color: var(--on-ink-muted); }
+.ink .ev-note { color: #7fd6c9; }
+.ink .track { background: repeating-linear-gradient(90deg, rgba(255,255,255,.14) 0 1px, transparent 1px calc(100% / 12)); }
+.ink .span { background: var(--aqua); }
+.ink .span b { color: #fff; }
+@media (max-width: 760px) { .ink .track { background: none; } .ink .span { background: none; } .ink .span b { color: #8fdcf2; } }
