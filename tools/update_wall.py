@@ -119,15 +119,24 @@ def github(cfg):
     since = TODAY - dt.timedelta(days=cfg_days("software"))
     for p in cfg:
         user = p.get("github")
+        orgs = p.get("github_orgs", [])
         extra = [{"full_name": r, "name": r.split("/")[-1]} for r in p.get("repos", [])]
-        if not user and not extra:
+        if not user and not extra and not orgs:
             continue
         repos = json.loads(fetch(f"https://api.github.com/users/{user}/repos?sort=pushed&per_page=30&type=owner", hdr)) if user else []
+        for org in orgs:  # organizations the person maintains, e.g. "hydrocouple"
+            try:
+                repos += json.loads(fetch(f"https://api.github.com/orgs/{org}/repos?sort=pushed&per_page=30&type=public", hdr))
+            except urllib.error.HTTPError as e:
+                print(f"github org {org}: {e}", file=sys.stderr)
+        listed = {r.get("full_name", "").lower() for r in repos}
+        extra = [r for r in extra if r["full_name"].lower() not in listed]
+        owners = {o.lower() for o in orgs} | ({user.lower()} if user else set())
         def worth_showing(r):
             name = r.get("name", "").lower()
             return not (r.get("fork") or r.get("private") or r.get("archived")
                         or not (r.get("description") or "").strip()
-                        or name == (user or "").lower() or name.endswith(".github.io")
+                        or name in owners or name.endswith(".github.io") or name == ".github"
                         or r.get("full_name", "").lower() in IGNORE_REPOS)
         repos = [r for r in repos if worth_showing(r)]
         if p.get("github_filter") == "water":
@@ -143,17 +152,24 @@ def github(cfg):
                     "summary": clean(r.get("description"))[:220],
                     "where": "GitHub", "date": created, "url": r["html_url"],
                 })
-        for r in extra + [r for r in repos if not r.get("fork")][:8]:
+        for r in extra + [r for r in repos if not r.get("fork")][:8 + 8 * len(orgs)]:
             try:
-                rels = json.loads(fetch(f"https://api.github.com/repos/{r['full_name']}/releases?per_page=3", hdr))
+                rels = json.loads(fetch(f"https://api.github.com/repos/{r['full_name']}/releases?per_page=10", hdr))
                 if "description" not in r:
                     r["description"] = json.loads(fetch(f"https://api.github.com/repos/{r['full_name']}", hdr)).get("description")
             except urllib.error.HTTPError:
                 continue
-            for rel in rels[:1]:  # only the newest release of each repo
+            # newest release of each repo; "prereleases": true also shows alphas/betas,
+            # "releases_per_repo": N shows up to N recent releases instead of one
+            pre, per_repo = p.get("prereleases", False), int(p.get("releases_per_repo", 1))
+            shown = 0
+            for rel in rels:
                 d = (rel.get("published_at") or "")[:10]
-                if not d or rel.get("draft") or rel.get("prerelease") or dt.date.fromisoformat(d) < since:
+                if not d or rel.get("draft") or (rel.get("prerelease") and not pre) or dt.date.fromisoformat(d) < since:
                     continue
+                if shown >= per_repo:
+                    break
+                shown += 1
                 items.append({
                     "type": "software", "members": [p["member"]],
                     "title": f"{r['name']} {rel.get('name') or rel.get('tag_name')}".strip(),
@@ -168,23 +184,50 @@ def youtube(cfg):
     items = []
     ns = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015", "m": "http://search.yahoo.com/mrss/"}
     since = TODAY - dt.timedelta(days=cfg_days("videos"))
+    tried, failed = 0, []
     for p in cfg:
-        cid = p.get("youtube")
-        if not cid:
+        chans = p.get("youtube") or []
+        for cid in ([chans] if isinstance(chans, str) else chans):
+            tried += 1
+            try:
+                items += youtube_channel(p, channel_id(cid), ns, since)
+            except Exception as e:  # one bad channel should not drop everyone's videos
+                failed.append(cid)
+                print(f"youtube {cid}: {e}", file=sys.stderr)
+    if tried and len(failed) == tried:
+        raise RuntimeError("every YouTube channel failed")
+    return items
+
+
+def channel_id(ref):
+    """Accept a channel ID (UC...), an @handle, or any youtube.com channel URL."""
+    ref = ref.strip()
+    m = re.search(r"(UC[\w-]{22})", ref)
+    if m:
+        return m.group(1)
+    url = ref if ref.startswith("http") else "https://www.youtube.com/" + (ref if ref.startswith("@") else "@" + ref)
+    page = fetch(url, {"Accept-Language": "en"}).decode("utf-8", "replace")
+    m = re.search(r'<link rel="canonical" href="https://www\.youtube\.com/channel/(UC[\w-]{22})"', page) or re.search(r'"externalId":"(UC[\w-]{22})"', page)
+    if not m:
+        raise ValueError(f"could not find a channel ID for {ref}")
+    return m.group(1)
+
+
+def youtube_channel(p, cid, ns, since):
+    items = []
+    root = ET.fromstring(fetch(f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}"))
+    for e in root.findall("a:entry", ns)[:8]:
+        d = e.findtext("a:published", "", ns)[:10]
+        if not d or dt.date.fromisoformat(d) < since:
             continue
-        root = ET.fromstring(fetch(f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}"))
-        for e in root.findall("a:entry", ns)[:8]:
-            d = e.findtext("a:published", "", ns)[:10]
-            if not d or dt.date.fromisoformat(d) < since:
-                continue
-            vid = e.findtext("yt:videoId", "", ns)
-            items.append({
-                "type": "video", "members": [p["member"]],
-                "title": clean(e.findtext("a:title", "", ns)),
-                "where": e.findtext("a:author/a:name", "YouTube", ns),
-                "date": d, "url": f"https://www.youtube.com/watch?v={vid}",
-                "thumb": f"https://i.ytimg.com/vi/{vid}/mqdefault.jpg",
-            })
+        vid = e.findtext("yt:videoId", "", ns)
+        items.append({
+            "type": "video", "members": [p["member"]],
+            "title": clean(e.findtext("a:title", "", ns)),
+            "where": e.findtext("a:author/a:name", "YouTube", ns),
+            "date": d, "url": f"https://www.youtube.com/watch?v={vid}",
+            "thumb": f"https://i.ytimg.com/vi/{vid}/mqdefault.jpg",
+        })
     return items
 
 

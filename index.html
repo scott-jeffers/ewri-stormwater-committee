@@ -1,640 +1,159 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Stormwater Modeling Committee · ASCE EWRI</title>
-  <meta name="description" content="The ASCE EWRI Stormwater Modeling Committee brings together engineers, researchers and educators to advance best practices, open resources and tools for stormwater modeling.">
-  <link rel="canonical" href="https://ewri-stormwater.org/">
-  <meta name="theme-color" content="#061a2b">
-
-  <meta property="og:type" content="website">
+  <title>Stormwater Modeling Committee | ASCE EWRI</title>
+  <meta name="description" content="The ASCE EWRI Stormwater Modeling Committee brings together engineers, researchers, software developers and educators to advance the practice of stormwater modeling.">
+  <meta name="theme-color" content="#ffffff">
   <meta property="og:site_name" content="ASCE EWRI Stormwater Modeling Committee">
-  <meta property="og:title" content="Stormwater Modeling Committee · ASCE EWRI">
-  <meta property="og:description" content="The ASCE EWRI Stormwater Modeling Committee brings together engineers, researchers and educators to advance best practices, open resources and tools for stormwater modeling.">
-  <meta property="og:url" content="https://ewri-stormwater.org/">
+  <meta property="og:title" content="Stormwater Modeling Committee | ASCE EWRI">
+  <meta property="og:description" content="The ASCE EWRI Stormwater Modeling Committee brings together engineers, researchers, software developers and educators to advance the practice of stormwater modeling.">
   <meta property="og:image" content="https://ewri-stormwater.org/assets/img/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
-
+  <meta name="claude:search" content="Redesign of the ASCE EWRI Stormwater Modeling Committee website. The home page opens with blue-green streamlines flowing around the headline, then covers task committees, a weekly rainfall-style chart of member papers, releases and videos, resources, a 2027 events timeline, meeting notes and people.">
+  <link rel="canonical" href="https://ewri-stormwater.org/">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="assets/img/mark-simple.svg">
-  <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
-
-  <link rel="preload" href="assets/fonts/montserrat-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/site.css?v=20261119e">
-  <script defer src="assets/site.js?v=20261119"></script>
-  <script defer src="assets/wall.js?v=20261119"></script>
+  <link rel="preload" href="assets/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css?v=20261214a">
+  <script defer src="assets/site.js?v=20261214a"></script>
 </head>
-<body class="home">
-<a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header on-dark">
-  <div class="container">
-    <nav class="nav" aria-label="Primary">
-      <a class="brand" href="index.html" aria-label="Stormwater Modeling Committee — home">
-        <img src="assets/img/mark-simple.svg" alt="" width="40" height="40">
-        <span class="brand-text">
-          <span class="brand-name">Stormwater Modeling Committee</span>
-          <span class="brand-org">ASCE | EWRI</span>
-        </span>
-      </a>
-      <div class="nav-links">
-          <a href="#projects">Initiatives</a>
-          <a href="#resources">Resources</a>
-          <a href="#conferences">Events</a>
-          <a href="#meeting-notes">Meeting Notes</a>
-          <a href="#leadership">People</a>
-        <a class="btn btn-primary btn-sm" href="#join">Get involved</a>
-      </div>
-      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
-        <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-menu"></use></svg>
-      </button>
-    </nav>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/img/mark-simple.svg" alt="" width="36" height="36"><span><b>Stormwater Modeling Committee</b><small>ASCE | EWRI</small></span></a>
+    <nav class="nav" aria-label="Main"><a href="index.html#events">Events</a><a href="index.html#initiatives">Initiatives</a><a href="index.html#resources">Resources</a><a href="index.html#notes">Meeting notes</a><a href="index.html#people">People</a><a href="activity.html">Member activity</a><a class="btn btn-ink btn-sm" href="index.html#join">Join the committee</a></nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="drawer"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-menu"></use></svg><span>Menu</span></button>
   </div>
-  <div class="mobile-nav" id="mobile-nav">
-      <a href="#projects">Initiatives</a>
-      <a href="#resources">Resources</a>
-      <a href="#conferences">Events</a>
-      <a href="#meeting-notes">Meeting Notes</a>
-      <a href="#leadership">People</a>
-      <a class="btn btn-primary" href="#join">Get involved</a>
-  </div>
+  <nav class="drawer" id="drawer" aria-label="Main"><a href="index.html#events">Events</a><a href="index.html#initiatives">Initiatives</a><a href="index.html#resources">Resources</a><a href="index.html#notes">Meeting notes</a><a href="index.html#people">People</a><a href="activity.html">Member activity</a><a class="btn btn-ink" href="index.html#join">Join the committee</a></nav>
 </header>
-
 <main id="main">
-  <section class="hero on-dark">
-    <div class="wave-field" data-lines="38" data-animate></div>
-    <div class="container">
-      <div class="hero-inner">
-        <span class="eyebrow light">ASCE · EWRI<span class="hide-sm"> · Urban Water Resources Research Council</span></span>
-        <h1>Advancing the practice of <span class="gradient-text">stormwater modeling.</span></h1>
+  <section class="hero" data-flow>
+    <div class="flow" data-pour aria-hidden="true"></div>
+    <img class="flow-mark" src="assets/img/mark-simple.svg" alt="" width="76" height="76">
+    <div class="wrap">
+      <div class="hero-text">
+        <p class="org">ASCE · EWRI · Urban Water Resources Research Council</p>
+        <h1>Advancing the practice of stormwater modeling.</h1>
         <p class="lead">We bring together engineers, researchers, software developers and educators to define best practices, share open resources and build the next generation of tools that communities rely on to manage stormwater.</p>
-        <div class="hero-actions">
-          <a class="btn btn-light" href="#join">Get involved <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"></use></svg></a>
-          <a class="btn btn-ghost-light" href="#projects">Explore our work</a>
-        </div>
-        <div class="hero-meta">
-          <div><strong>40+</strong><span>committee members</span></div>
-          <div><strong>4</strong><span>active task committees</span></div>
-          <div><strong>Tool-neutral</strong><span>open to every platform</span></div>
-        </div>
+        <div class="btns"><a class="btn btn-ink" href="#join">Get involved</a><a class="btn btn-line" href="#initiatives">Explore our work</a></div>
+        <ul class="facts"><li><b>40+</b>committee members</li><li><b>4</b>active task committees</li><li><b>Tool-neutral</b>open to every platform</li></ul>
       </div>
     </div>
   </section>
 
-  <section class="section" id="about">
-    <div class="container mission">
-      <div class="reveal">
-        <span class="eyebrow">Who we are</span>
-        <p class="mission-statement">A <em>tool-neutral</em> community of practice for everyone who models urban water.</p>
-        <p>The Stormwater Modeling Committee is a technical committee of the Urban Water Resources Research Council (UWRRC) within ASCE’s Environmental &amp; Water Resources Institute. Our members work across consulting firms, universities, public agencies and software developers.</p>
+  <section class="band" id="about">
+    <div class="wrap about">
+      <div class="body">
+        <h2>A tool-neutral community of practice for everyone who models urban water.</h2>
+        <p>The Stormwater Modeling Committee is a technical committee of the Urban Water Resources Research Council within ASCE’s Environmental &amp; Water Resources Institute. Our members work across consulting firms, universities, public agencies and software developers.</p>
         <p>We welcome every modeling platform, from SWMM and HEC-RAS to InfoWorks ICM and HydroCAD. What unites us is a commitment to models that are transparent, reproducible and worthy of the decisions built on them.</p>
       </div>
-      <div class="pillars reveal">
-        <div class="pillar">
-          <span class="pillar-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-users"></use></svg></span>
-          <div><h3>Collaboration</h3><p>Connecting practitioners, academics, regulators and developers to work on shared problems through focused task committees.</p></div>
-        </div>
-        <div class="pillar">
-          <span class="pillar-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-book"></use></svg></span>
-          <div><h3>Education</h3><p>Publishing guidance, recording tutorials and running workshops that lower the barrier to entry and raise the bar for practice.</p></div>
-        </div>
-        <div class="pillar">
-          <span class="pillar-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-spark"></use></svg></span>
-          <div><h3>Innovation</h3><p>Advancing open engines, testing standards, real-time control and AI-assisted workflows that move the field forward.</p></div>
-        </div>
+      <div class="pillars">
+        <div><h3>Collaboration</h3><p>Practitioners, academics, regulators and developers working on shared problems through focused task committees.</p></div>
+        <div><h3>Education</h3><p>Guidance, recorded tutorials and workshops that lower the barrier to entry and raise the bar for practice.</p></div>
+        <div><h3>Innovation</h3><p>Open engines, testing standards, real-time control and AI-assisted workflows that move the field forward.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="section soft" id="projects">
-    <div class="container">
-      <div class="section-head split reveal">
-        <div>
-          <span class="eyebrow">Current initiatives</span>
-          <h2>Task committees doing the work</h2>
-        </div>
-        <p>Each initiative is led by committee volunteers and produces practical deliverables: standards, test suites, guidance and training. Every one of them welcomes new contributors.</p>
+  <section class="band ink" id="events">
+    <div class="wrap">
+      <div class="intro"><h2>Where to find us in 2027</h2><p>Conferences where members present, convene and host sessions. Come say hello, or bring your own work.</p></div>
+      <div class="year">
+        <div class="months" aria-hidden="true"><span></span><ol><li>Jan</li><li>Feb</li><li>Mar</li><li>Apr</li><li>May</li><li>Jun</li><li>Jul</li><li>Aug</li><li>Sep</li><li>Oct</li><li>Nov</li><li>Dec</li></ol></div>
+      <div class="ev"><div><h3><a href="https://www.icwmm.org/">60th International Conference on Water Management Modeling (ICWMM)</a></h3><span class="meta">Toronto, Ontario</span></div>
+        <div class="track"><span class="span" style="left:14.79%;width:0.82%"><b>Feb 24–26</b></span></div></div>
+      <div class="ev"><div><h3><a href="https://experience.asce.org/">ASCE2027: The Infrastructure &amp; Engineering Experience</a></h3><span class="meta">Philadelphia, Pennsylvania</span><span class="ev-note">Includes the 2027 EWRI Congress and a committee hybrid meeting</span></div>
+        <div class="track"><span class="span" style="left:16.16%;width:1.37%"><b>Mar 1–5</b></span></div></div>
+      <div class="ev"><div><h3><a href="https://www.floods.org/conference/">ASFPM Annual National Conference</a></h3><span class="meta">Pittsburgh, Pennsylvania</span></div>
+        <div class="track"><span class="span" style="left:38.90%;width:1.10%"><b>May 23–26</b></span></div></div>
+      <div class="ev"><div><h3><a href="https://www.icud2027.cn/">17th International Conference on Urban Drainage (ICUD)</a></h3><span class="meta">Ningbo, China</span></div>
+        <div class="track"><span class="span" style="left:42.74%;width:1.64%"><b>Jun 6–11</b></span></div></div>
+      <div class="ev"><div><h3><a href="https://modelingcon.asce.org/call-abstracts">EWRI Modeling Confluence</a></h3><span class="meta">ASCE Headquarters, Reston, Virginia</span><span class="ev-note">Committee hybrid meeting</span></div>
+        <div class="track"><span class="span" style="left:60.00%;width:1.10%"><b>Aug 8–11</b></span></div></div>
+      <div class="ev"><div><h3><a href="https://www.stormcon.com/2027">StormCon 2027</a></h3><span class="meta">Reno, Nevada</span></div>
+        <div class="track"><span class="span late" style="left:64.38%;width:0.82%"><b>Aug 24–26</b></span></div></div>
       </div>
-      <div class="cards two">
-        <a class="card reveal" href="Initiatives/design-storm-standards.html">
-          <div class="card-top">
-            <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-rain"></use></svg></span>
-            <span class="chip green dot">Active</span>
-          </div>
-          <h3>Design Storm Standards</h3>
-          <p>Toward a national standard for design storms: shaping hyetographs that conform to NOAA Atlas 14/15 at every duration and retiring outdated SCS distributions.</p>
-          <div class="lead-by"><span>Led by <strong>Mitch Heineman</strong></span><span class="go"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"></use></svg></span></div>
-        </a>
-        <a class="card reveal" href="Initiatives/swmm-testing-protocol.html">
-          <div class="card-top">
-            <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-check-shield"></use></svg></span>
-            <span class="chip green dot">Active</span>
-          </div>
-          <h3>SWMM Testing Protocol</h3>
-          <p>A version-controlled benchmark suite any SWMM engine or fork can run to demonstrate it reproduces the reference hydrology and hydraulics.</p>
-          <div class="lead-by"><span>Led by <strong>Bryant McDonnell</strong></span><span class="go"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"></use></svg></span></div>
-        </a>
-        <a class="card reveal" href="Initiatives/real-time-systems.html">
-          <div class="card-top">
-            <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-signal"></use></svg></span>
-            <span class="chip green dot">Active</span>
-          </div>
-          <h3>Real-Time Systems</h3>
-          <p>Guidance for coupling models with sensors, forecasts and control logic so stormwater infrastructure can respond during the storm, not after it.</p>
-          <div class="lead-by"><span>Led by <strong>Robert Dickinson</strong></span><span class="go"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"></use></svg></span></div>
-        </a>
-        <a class="card reveal" href="Initiatives/teaching-tools.html">
-          <div class="card-top">
-            <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-teach"></use></svg></span>
-            <span class="chip green dot">Active</span>
-          </div>
-          <h3>Teaching Tools</h3>
-          <p>Open training material for the next generation of modelers: video tutorials, workshops, example models and an online SWMM reference manual.</p>
-          <div class="lead-by"><span>Led by <strong>Michael Gregory & Scott Jeffers</strong></span><span class="go"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"></use></svg></span></div>
-        </a>
+      <p class="past">Earlier, in 2026: 59th ICWMM, Toronto; International LID Conference, Jacksonville; EWRI Congress, Mobile, with our Modeling Momentum SWMM and EPANET workshop; 12th Novatech, Lyon; Watershed Management, Reston; StormCon, Minneapolis; WEFTEC, New Orleans; Villanova Urban Stormwater Partnership Symposium, Philadelphia; AWRA Water Resources Conference, Philadelphia.</p>
+    </div>
+  </section>
+
+  <section class="band" id="initiatives">
+    <div class="wrap">
+      <div class="intro"><h2>Task committees doing the work</h2><p>Each initiative is led by volunteers and produces something practical: a standard, a test suite, guidance or training. Every one welcomes new contributors.</p></div>
+      <div class="inits">
+      <a class="init" href="Initiatives/design-storm-standards.html" style="--c:#00aadb"><div><h3>Design Storm Standards</h3><p>Toward a national standard for design storms: hyetographs that conform to NOAA Atlas 14/15 at every duration, retiring outdated SCS distributions.</p><small>Led by Mitch Heineman</small></div></a>
+      <a class="init" href="Initiatives/swmm-testing-protocol.html" style="--c:#0a91bd"><div><h3>SWMM Testing Protocol</h3><p>A version-controlled benchmark suite any SWMM engine or fork can run to show it reproduces the reference hydrology and hydraulics.</p><small>Led by Bryant McDonnell</small></div></a>
+      <a class="init" href="Initiatives/real-time-systems.html" style="--c:#2bb3a0"><div><h3>Real-Time Systems</h3><p>Guidance for coupling models with sensors, forecasts and control logic so infrastructure can respond during the storm, not after it.</p><small>Led by Robert Dickinson</small></div></a>
+      <a class="init" href="Initiatives/teaching-tools.html" style="--c:#5dba7d"><div><h3>Teaching Tools</h3><p>Open training material for the next generation of modelers: video tutorials, workshops, example models and an online SWMM reference manual.</p><small>Led by Michael Gregory and Scott Jeffers</small></div></a>
       </div>
     </div>
   </section>
 
-  <section class="section" id="resources">
-    <div class="container">
-      <div class="section-head split reveal">
-        <div>
-          <span class="eyebrow">Knowledge hub</span>
-          <h2>Learning &amp; modeling resources</h2>
-        </div>
-        <p>A curated set of references, software and learning material recommended by committee members.</p>
-      </div>
-      <div class="resource-grid">
-        <a class="resource reveal" href="https://www.epa.gov/water-research/storm-water-management-model-swmm" target="_blank" rel="noopener">
-          <span class="resource-logo has-img"><img src="assets/img/logos/epa.png" alt="" width="40" height="40" loading="lazy"></span>
-          <span class="resource-body">
-            <span class="resource-tag">Official</span>
-            <h3>EPA SWMM</h3>
-            <p>Downloads, manuals and release notes for the Storm Water Management Model.</p>
-          </span>
-          <span class="ext"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-external"></use></svg></span>
-        </a>
-        <a class="resource reveal" href="https://github.com/USEPA/Stormwater-Management-Model" target="_blank" rel="noopener">
-          <span class="resource-logo"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-github"></use></svg></span>
-          <span class="resource-body">
-            <span class="resource-tag">Source code</span>
-            <h3>SWMM on GitHub</h3>
-            <p>The USEPA reference source code for the SWMM computational engine.</p>
-          </span>
-          <span class="ext"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-external"></use></svg></span>
-        </a>
-        <a class="resource reveal" href="https://www.hydrocouple.org/" target="_blank" rel="noopener">
-          <span class="resource-logo has-img"><img src="assets/img/logos/hydrocouple.png" alt="" width="40" height="40" loading="lazy"></span>
-          <span class="resource-body">
-            <span class="resource-tag">Next generation</span>
-            <h3>SWMM6 · HydroCouple</h3>
-            <p>Open-source SWMM 6.0 and the HydroCouple framework for linking water models into one system.</p>
-          </span>
-          <span class="ext"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-external"></use></svg></span>
-        </a>
-        <a class="resource reveal" href="https://www.openswmm.org/" target="_blank" rel="noopener">
-          <span class="resource-logo has-img"><img src="assets/img/logos/openswmm.png" alt="" width="40" height="40" loading="lazy"></span>
-          <span class="resource-body">
-            <span class="resource-tag">Community</span>
-            <h3>OpenSWMM</h3>
-            <p>Community hub for the open SWMM ecosystem: documentation, knowledge base and training.</p>
-          </span>
-          <span class="ext"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-external"></use></svg></span>
-        </a>
-        <a class="resource reveal" href="https://open-source-swmm.com/" target="_blank" rel="noopener">
-          <span class="resource-logo"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-code"></use></svg></span>
-          <span class="resource-body">
-            <span class="resource-tag">Open source</span>
-            <h3>Open-Source SWMM</h3>
-            <p>Resources and updates on open-source SWMM engine development and community tools.</p>
-          </span>
-          <span class="ext"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-external"></use></svg></span>
-        </a>
-        <a class="resource reveal" href="https://www.pyswmm.org/" target="_blank" rel="noopener">
-          <span class="resource-logo has-img"><img src="assets/img/logos/pyswmm.png" alt="" width="40" height="40" loading="lazy"></span>
-          <span class="resource-body">
-            <span class="resource-tag">Python</span>
-            <h3>PySWMM</h3>
-            <p>Python interface to SWMM for scripting, automation and real-time control studies.</p>
-          </span>
-          <span class="ext"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-external"></use></svg></span>
-        </a>
-        <a class="resource reveal" href="https://swmm5.org/" target="_blank" rel="noopener">
-          <span class="resource-logo has-img full"><img src="assets/img/logos/swmm5org.png" alt="" width="40" height="40" loading="lazy"></span>
-          <span class="resource-body">
-            <span class="resource-tag">Tutorials</span>
-            <h3>SWMM5.org</h3>
-            <p>Robert Dickinson’s free SWMM5 tutorials, ICM Ruby scripts and interactive modeling tools.</p>
-          </span>
-          <span class="ext"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-external"></use></svg></span>
-        </a>
-        <a class="resource reveal" href="https://github.com/dickinsonre/swmm-second-brain/blob/main/wiki/start-here.md" target="_blank" rel="noopener">
-          <span class="resource-logo"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-spark"></use></svg></span>
-          <span class="resource-body">
-            <span class="resource-tag">Knowledge base</span>
-            <h3>SWMM Second Brain</h3>
-            <p>Bob Dickinson’s linked wiki of SWMM5, SWMM6 and ICM model comparisons, findings and notes.</p>
-          </span>
-          <span class="ext"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-external"></use></svg></span>
-        </a>
-        <a class="resource reveal" href="https://www.chijournal.org/" target="_blank" rel="noopener">
-          <span class="resource-logo has-img"><img src="assets/img/logos/chi.png" alt="" width="40" height="40" loading="lazy"></span>
-          <span class="resource-body">
-            <span class="resource-tag">Journal</span>
-            <h3>Journal of Water Management Modeling</h3>
-            <p>Peer-reviewed, open-access journal on stormwater and water management modeling.</p>
-          </span>
-          <span class="ext"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-external"></use></svg></span>
-        </a>
-        <a class="resource reveal" href="https://mel-meng-pe.medium.com/" target="_blank" rel="noopener">
-          <span class="resource-logo has-img full"><img src="assets/img/logos/medium.png" alt="" width="40" height="40" loading="lazy"></span>
-          <span class="resource-body">
-            <span class="resource-tag">Articles</span>
-            <h3>Mel Meng on Medium</h3>
-            <p>Practical articles on hydraulic modeling, automation and modeling workflows.</p>
-          </span>
-          <span class="ext"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-external"></use></svg></span>
-        </a>
-        <a class="resource reveal" href="https://docs.bentley.com/LiveContent/web/Bentley%20SewerGEMS%20SS5-v2/en/GUID-34B7A754-7CE9-4BD6-A93C-F6E1059D9929.html" target="_blank" rel="noopener">
-          <span class="resource-logo has-img full"><img src="assets/img/logos/bentley.png" alt="" width="40" height="40" loading="lazy"></span>
-          <span class="resource-body">
-            <span class="resource-tag">Documentation</span>
-            <h3>Bentley SewerGEMS SWMM</h3>
-            <p>Reference pages for the SWMM solver as implemented in Bentley SewerGEMS.</p>
-          </span>
-          <span class="ext"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-external"></use></svg></span>
-        </a>
-        <a class="resource reveal" href="http://www.dynsystem.com/netstorm/" target="_blank" rel="noopener">
-          <span class="resource-logo has-img"><img src="assets/img/logos/netstorm.png" alt="" width="40" height="40" loading="lazy"></span>
-          <span class="resource-body">
-            <span class="resource-tag">Rainfall</span>
-            <h3>NetSTORM</h3>
-            <p>Rainfall analysis software for IDF statistics, event analysis and design storms.</p>
-          </span>
-          <span class="ext"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-external"></use></svg></span>
-        </a>
-      </div>
-      <div class="feature-band">
-        <a class="feature reveal" href="Resources/data-sources.html">
-          <div class="wave-field" data-lines="22"></div>
-          <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-database"></use></svg></span>
-          <h3>Data sources for modeling</h3>
-          <p>Where to find precipitation, flow, topography, land cover, soils and building data for your next model.</p>
-          <span class="btn btn-light btn-sm">Browse data sources <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"></use></svg></span>
-        </a>
-        <a class="feature youtube reveal" href="https://www.youtube.com/@StormwaterModelingEWRI/playlists" target="_blank" rel="noopener">
-          <div class="wave-field" data-lines="22"></div>
-          <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-play"></use></svg></span>
-          <h3>Video library</h3>
-          <p>Talks, tutorials and Modeler Minute presentations from the committee on our YouTube channel.</p>
-          <span class="btn btn-light btn-sm">Watch on YouTube <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-external"></use></svg></span>
-        </a>
+  <section class="band" id="resources">
+    <div class="wrap">
+      <div class="intro"><h2>Learning and modeling resources</h2><p>Software, references and learning material recommended by committee members.</p></div>
+      <div class="res">
+      <div><h3>Engines and source code</h3><ul><li><a href="https://www.epa.gov/water-research/storm-water-management-model-swmm"><span class="logo"><img src="assets/img/logos/epa.png" alt="" width="40" height="40" loading="lazy"></span><span><b>EPA SWMM</b><span class="d">Downloads, manuals and release notes for the Storm Water Management Model.</span></span></a></li><li><a href="https://github.com/USEPA/Stormwater-Management-Model"><span class="logo"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-github"></use></svg></span><span><b>SWMM on GitHub</b><span class="d">The USEPA reference source code for the SWMM engine.</span></span></a></li><li><a href="https://www.hydrocouple.org/"><span class="logo"><img src="assets/img/logos/hydrocouple.png" alt="" width="40" height="40" loading="lazy"></span><span><b>SWMM6 and HydroCouple</b><span class="d">Open-source SWMM 6.0 and a framework for linking water models into one system.</span></span></a></li><li><a href="https://open-source-swmm.com/"><span class="logo"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-code"></use></svg></span><span><b>Open-Source SWMM</b><span class="d">Updates on open-source engine development and community tools.</span></span></a></li><li><a href="https://www.pyswmm.org/"><span class="logo"><img src="assets/img/logos/pyswmm.png" alt="" width="40" height="40" loading="lazy"></span><span><b>PySWMM</b><span class="d">Python interface for scripting, automation and real-time control studies.</span></span></a></li></ul></div>
+      <div><h3>Learning and community</h3><ul><li><a href="https://www.openswmm.org/"><span class="logo"><img src="assets/img/logos/openswmm.png" alt="" width="40" height="40" loading="lazy"></span><span><b>OpenSWMM</b><span class="d">Community hub with documentation, a knowledge base and training.</span></span></a></li><li><a href="https://swmm5.org/"><span class="logo full"><img src="assets/img/logos/swmm5org.png" alt="" width="40" height="40" loading="lazy"></span><span><b>SWMM5.org</b><span class="d">Robert Dickinson’s free SWMM5 tutorials, ICM Ruby scripts and interactive tools.</span></span></a></li><li><a href="https://github.com/dickinsonre/swmm-second-brain/blob/main/wiki/start-here.md"><span class="logo"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-spark"></use></svg></span><span><b>SWMM Second Brain</b><span class="d">A linked wiki comparing SWMM5, SWMM6 and ICM.</span></span></a></li><li><a href="https://www.youtube.com/@StormwaterModelingEWRI"><span class="logo"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-youtube"></use></svg></span><span><b>Committee video library</b><span class="d">Talks, tutorials and Modeler Minute presentations on YouTube.</span></span></a></li></ul></div>
+      <div><h3>Reading and data</h3><ul><li><a href="https://www.chijournal.org/"><span class="logo"><img src="assets/img/logos/chi.png" alt="" width="40" height="40" loading="lazy"></span><span><b>Journal of Water Management Modeling</b><span class="d">Peer-reviewed, open-access journal.</span></span></a></li><li><a href="https://mel-meng-pe.medium.com/"><span class="logo full"><img src="assets/img/logos/medium.png" alt="" width="40" height="40" loading="lazy"></span><span><b>Mel Meng on Medium</b><span class="d">Practical articles on hydraulic modeling and automation.</span></span></a></li><li><a href="https://docs.bentley.com/LiveContent/web/Bentley%20SewerGEMS%20SS5-v2/en/GUID-34B7A754-7CE9-4BD6-A93C-F6E1059D9929.html"><span class="logo full"><img src="assets/img/logos/bentley.png" alt="" width="40" height="40" loading="lazy"></span><span><b>Bentley SewerGEMS SWMM</b><span class="d">Reference pages for the SWMM solver in SewerGEMS.</span></span></a></li><li><a href="http://www.dynsystem.com/netstorm/"><span class="logo"><img src="assets/img/logos/netstorm.png" alt="" width="40" height="40" loading="lazy"></span><span><b>NetSTORM</b><span class="d">Rainfall analysis for IDF statistics, events and design storms.</span></span></a></li><li><a href="Resources/data-sources.html"><span class="logo"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-database"></use></svg></span><span><b>Data sources for modeling</b><span class="d">Where to find precipitation, flow, terrain, land cover and soils data.</span></span></a></li></ul></div>
       </div>
     </div>
   </section>
 
-  <section class="section dark on-dark" id="conferences">
-    <div class="container">
-      <div class="section-head split reveal">
-        <div>
-          <span class="eyebrow">Events</span>
-          <h2>Where to find us</h2>
-        </div>
-        <p>Conferences where committee members present, convene and host sessions. Come say hello, or bring your own work.</p>
-      </div>
-      <div class="events">
-        <article class="event reveal">
-          <div class="event-date"><span class="m">Feb 2027</span><span class="d">24 – 26</span></div>
-          <div>
-            <h3>60th International Conference on Water Management Modeling (ICWMM)</h3>
-            <div class="event-meta"><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-pin"></use></svg>Toronto, Ontario</span><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-globe"></use></svg>icwmm.org</span></div>
-            
-          </div>
-          <a class="btn btn-ghost-light btn-sm" href="https://www.icwmm.org/" target="_blank" rel="noopener">Event site <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-external"></use></svg></a>
-        </article>
-        <article class="event reveal">
-          <div class="event-date"><span class="m">Mar 2027</span><span class="d">1 – 5</span></div>
-          <div>
-            <h3>ASCE2027: The Infrastructure & Engineering Experience</h3>
-            <div class="event-meta"><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-pin"></use></svg>Philadelphia, Pennsylvania</span><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-globe"></use></svg>experience.asce.org</span></div>
-            <span class="event-note"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-check"></use></svg>Includes the 2027 EWRI Congress · committee hybrid meeting</span>
-          </div>
-          <a class="btn btn-ghost-light btn-sm" href="https://experience.asce.org/" target="_blank" rel="noopener">Event site <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-external"></use></svg></a>
-        </article>
-        <article class="event reveal">
-          <div class="event-date"><span class="m">May 2027</span><span class="d">23 – 26</span></div>
-          <div>
-            <h3>ASFPM Annual National Conference</h3>
-            <div class="event-meta"><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-pin"></use></svg>Pittsburgh, Pennsylvania</span><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-globe"></use></svg>floods.org</span></div>
-            
-          </div>
-          <a class="btn btn-ghost-light btn-sm" href="https://www.floods.org/conference/" target="_blank" rel="noopener">Event site <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-external"></use></svg></a>
-        </article>
-        <article class="event reveal">
-          <div class="event-date"><span class="m">Jun 2027</span><span class="d">6 – 11</span></div>
-          <div>
-            <h3>17th International Conference on Urban Drainage (ICUD)</h3>
-            <div class="event-meta"><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-pin"></use></svg>Ningbo, China</span><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-globe"></use></svg>icud2027.cn</span></div>
-            
-          </div>
-          <a class="btn btn-ghost-light btn-sm" href="https://www.icud2027.cn/" target="_blank" rel="noopener">Event site <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-external"></use></svg></a>
-        </article>
-        <article class="event reveal">
-          <div class="event-date"><span class="m">Aug 2027</span><span class="d">8 – 11</span></div>
-          <div>
-            <h3>EWRI Modeling Confluence</h3>
-            <div class="event-meta"><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-pin"></use></svg>ASCE Headquarters, Reston, Virginia</span><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-globe"></use></svg>modelingcon.asce.org</span></div>
-            <span class="event-note"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-check"></use></svg>Abstracts due December 9, 2026 · committee hybrid meeting</span>
-          </div>
-          <a class="btn btn-ghost-light btn-sm" href="https://modelingcon.asce.org/call-abstracts" target="_blank" rel="noopener">Event site <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-external"></use></svg></a>
-        </article>
-        <article class="event reveal">
-          <div class="event-date"><span class="m">Aug 2027</span><span class="d">24 – 26</span></div>
-          <div>
-            <h3>StormCon 2027</h3>
-            <div class="event-meta"><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-pin"></use></svg>Reno, Nevada</span><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-globe"></use></svg>stormcon.com</span></div>
-            
-          </div>
-          <a class="btn btn-ghost-light btn-sm" href="https://www.stormcon.com/2027" target="_blank" rel="noopener">Event site <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-external"></use></svg></a>
-        </article>
-      </div>
-      <p class="past-events reveal"><strong>Recently (2026):</strong> 59th ICWMM, Toronto · International LID Conference, Jacksonville · EWRI Congress, Mobile, AL, with our “Modeling Momentum” SWMM &amp; EPANET workshop · 12th Novatech, Lyon · Watershed Management, Reston · StormCon, Minneapolis · WEFTEC, New Orleans · Villanova Urban Stormwater Partnership Symposium, Philadelphia (about 300 attendees) · AWRA Water Resources Conference, Philadelphia.</p>
-    </div>
-  </section>
-
-
-  <section class="section" id="activity" data-wall="home" data-limit="6">
-    <div class="container">
-      <div class="section-head split reveal">
-        <div>
-          <span class="eyebrow">Member activity</span>
-          <h2>What members are up to</h2>
-        </div>
-        <p>New papers, open-source releases and videos from committee members, gathered automatically from public sources.</p>
-      </div>
-      <div class="wall-grid"></div>
-      <div class="wall-foot">
-        <span class="wall-updated">Updated automatically every day</span>
-        <a class="btn btn-outline" href="activity.html">See all member activity <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"></use></svg></a>
+  <section class="band mist" id="notes">
+    <div class="wrap">
+      <div class="intro"><h2>Meeting notes</h2><p>Summaries, decisions and action items from committee meetings, prepared with AI assistance.</p></div>
+      <div class="notes">
+      <a class="note" href="MeetingNotes/2026-11-19-meeting-notes.html"><time datetime="2026-11-19">Nov 19<small>2026</small></time><div><h3>Committee meeting, November 19</h3><p>SWMM6 and the Opportunity Fund, vendor-neutral model benchmarking, ASCE AI RACE, and a Modeler Minute on urban flooding in Baltimore.</p></div></a>
+      <a class="note" href="MeetingNotes/2026-04-28-meeting-notes.html"><time datetime="2026-04-28">Apr 28<small>2026</small></time><div><h3>Committee meeting at the EWRI Congress in Mobile, April 28</h3><p>The Open SWMM initiative, SWMM6 progress, the Modeling Momentum SWMM and EPANET workshop, and a new Technical Liaison.</p></div></a>
+      <a class="note" href="MeetingNotes/2026-02-12-meeting-notes.html"><time datetime="2026-02-12">Feb 12<small>2026</small></time><div><h3>Committee meeting, February 12</h3><p>New officers, a tool-neutral charter, and three new task committees: design storms, SWMM testing and teaching tools.</p></div></a>
       </div>
     </div>
   </section>
 
-  <section class="section soft" id="meeting-notes">
-    <div class="container">
-      <div class="section-head split reveal">
-        <div>
-          <span class="eyebrow">Committee record</span>
-          <h2>Meeting notes</h2>
-        </div>
-        <p>Summaries, decisions and action items from our committee meetings, prepared with AI assistance.</p>
-      </div>
-      <div class="notes-list">
-        <a class="note-row reveal" href="MeetingNotes/2026-11-19-meeting-notes.html">
-          <span class="note-date"><small>Nov</small><b>19</b></span>
-          <span>
-            <h3>Committee meeting · November 19, 2026</h3>
-            <p>SWMM6 and the Opportunity Fund, vendor-neutral model benchmarking, ASCE AI RACE, and a Modeler Minute on urban flooding in Baltimore.</p>
-          </span>
-          <span class="go"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"></use></svg></span>
-        </a>
-        <a class="note-row reveal" href="MeetingNotes/2026-04-28-meeting-notes.html">
-          <span class="note-date"><small>Apr</small><b>28</b></span>
-          <span>
-            <h3>Committee meeting · April 28, 2026 · EWRI Congress, Mobile, AL</h3>
-            <p>The Open SWMM initiative, SWMM6 progress, the “Modeling Momentum” SWMM &amp; EPANET workshop, and a new Technical Liaison.</p>
-          </span>
-          <span class="go"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"></use></svg></span>
-        </a>
-        <a class="note-row reveal" href="MeetingNotes/2026-02-12-meeting-notes.html">
-          <span class="note-date"><small>Feb</small><b>12</b></span>
-          <span>
-            <h3>Committee meeting · February 12, 2026</h3>
-            <p>New officers, a tool-neutral charter, and three new task committees: design storms, SWMM testing and teaching tools.</p>
-          </span>
-          <span class="go"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"></use></svg></span>
-        </a>
-      </div>
+  <section class="band" id="people">
+    <div class="wrap">
+      <div class="intro"><h2>The committee</h2><p>Officers organize meetings and support the task committees. The direction of the committee comes from its members.</p></div>
+      <div class="officers"><figure class="person"><img src="assets/img/members/erica.jpg" alt="Portrait of Erica McKenzie" width="320" height="320" loading="lazy"><figcaption><span class="role">Chair</span><b>Erica McKenzie</b><span class="a">Ph.D., Associate Professor, Temple University</span></figcaption></figure><figure class="person"><img src="assets/img/members/mike.jpg" alt="Portrait of Michael Gregory" width="320" height="320" loading="lazy"><figcaption><span class="role">Vice Chair</span><b>Michael Gregory</b><span class="a">Water Resources Engineer, CHI</span></figcaption></figure><figure class="person"><img src="assets/img/members/scott-jeffers.jpg" alt="Portrait of Scott Jeffers" width="320" height="320" loading="lazy"><figcaption><span class="role">Secretary</span><b>Scott Jeffers</b><span class="a">President, Anthropocene Engineering</span></figcaption></figure><figure class="person"><img src="assets/img/members/haseeb.jpg" alt="Portrait of Haseeb Payab" width="320" height="320" loading="lazy"><figcaption><span class="role">Technical Liaison</span><b>Haseeb Payab</b><span class="a">Drexel University</span></figcaption></figure></div>
+      <div class="sub"><h3>Past chairs, advisors and content contributors</h3></div>
+      <div class="minor"><figure class="person"><img src="assets/img/members/dayton.jpg" alt="Portrait of Dayton Marchese" width="240" height="240" loading="lazy"><figcaption><span class="role">Past Chair</span><b>Dayton Marchese</b><span class="a">P.E., OptiRTC</span></figcaption></figure><figure class="person"><img src="assets/img/members/sample.jpg" alt="Portrait of David J. Sample" width="240" height="240" loading="lazy"><figcaption><span class="role">Past Chair</span><b>David J. Sample</b><span class="a">Ph.D., P.E., Professor, Virginia Tech</span></figcaption></figure><figure class="person"><img src="assets/img/members/traver.jpg" alt="Portrait of Robert Traver" width="240" height="240" loading="lazy"><figcaption><span class="role">Past Chair</span><b>Robert Traver</b><span class="a">Ph.D., P.E., Professor, Villanova University</span></figcaption></figure><figure class="person"><img src="assets/img/members/shirley.jpg" alt="Portrait of Shirley Clark" width="240" height="240" loading="lazy"><figcaption><span class="role">Past President, ASCE EWRI</span><b>Shirley Clark</b><span class="a">Ph.D., P.E., Distinguished Professor, Penn State Harrisburg</span></figcaption></figure><figure class="person"><img src="assets/img/members/bob.jpg" alt="Portrait of Robert (Bob) Dickinson" width="240" height="240" loading="lazy"><figcaption><span class="role">Content contributor</span><b>Robert (Bob) Dickinson</b><span class="a">Water Technologist, Autodesk</span></figcaption></figure><figure class="person"><img src="assets/img/members/mitch.jpg" alt="Portrait of Mitch Heineman" width="240" height="240" loading="lazy"><figcaption><span class="role">Content contributor</span><b>Mitch Heineman</b><span class="a">Collection Systems Leader, CDM Smith</span></figcaption></figure><figure class="person"><img src="assets/img/members/bryant.jpg" alt="Portrait of Bryant McDonnell" width="240" height="240" loading="lazy"><figcaption><span class="role">Content contributor</span><b>Bryant McDonnell</b><span class="a">Principal, Hydroinformatics LLC</span></figcaption></figure></div>
+      <div class="sub"><h3>Committee members</h3><span>47 members</span></div>
+      <ul class="roster"><li>Elie George Araj<small>P.E., C.Eng, BC.WRE, M.ASCE</small></li><li>Tom Batroney<small>P.E., M.ASCE</small></li><li>Azadeh Akhavan Bloorchian-Verschuyl<small>Ph.D., A.M.ASCE</small></li><li>Angela Marie Brackbill<small>A.M.ASCE</small></li><li>Robert Walter Carr<small>P.E., M.ASCE</small></li><li>Daniel Christian<small>P.E., BC.WRE, M.ASCE</small></li><li>Shirley E. Clark<small>Ph.D., P.E., BC.WRE, F.EWRI, F.ASCE</small></li><li>Robert Edgar Dickinson, Jr.<small>EIT, A.M.ASCE</small></li><li>Akshay Dumbre<small>P.E., PMP, M.ASCE</small></li><li>Thomas Andrew Earles<small>M.ASCE</small></li><li>Ali Ebrahimian<small>Ph.D.</small></li><li>Elizabeth Anne Fassman-Beck<small>Ph.D., M.ASCE</small></li><li>David Fortune</li><li>Michael Gregory</li><li>Saki Handa<small>P.E., ENV SP, M.ASCE</small></li><li>Mitchell Cary Heineman<small>P.E., BC.WRE, M.ASCE</small></li><li>Ruth Ayn Hocker<small>P.E., R.Eng, BC.WRE, M.ASCE</small></li><li>Ben R. Hodges</li><li>Shawn Huang<small>Aff.M.ASCE</small></li><li>Scott Jeffers</li><li>Stephanie Johnson</li><li>Ari Jong-Levinger<small>SCCWRP</small></li><li>Bill Lucas</li><li>Dayton Marchese<small>P.E.</small></li><li>Gary Dean Martens<small>P.E., M.ASCE</small></li><li>Arash Massoudieh<small>Aff.M.ASCE</small></li><li>Bryant McDonnell</li><li>Erica R. McKenzie</li><li>Daniel E. Medina<small>Ph.D., P.E., M.ASCE</small></li><li>Thomas Patrick O&#x27;Connor<small>P.E., F.ASCE</small></li><li>Haseeb Payab</li><li>Linda D. Pechacek<small>P.E., F.EWRI, M.ASCE</small></li><li>Aaron Poresky<small>P.E.</small></li><li>Marcus Mahan Quigley<small>P.E., BC.WRE, M.ASCE</small></li><li>Christopher J. Ranck<small>P.E., BCEE, ENV SP, BC.WRE</small></li><li>Robert John Ryan<small>Ph.D., P.E., BC.WRE, M.ASCE</small></li><li>K. Majid Sadeghi<small>Ph.D., P.E., BC.WRE, M.ASCE</small></li><li>Aly Salem<small>S.M.ASCE</small></li><li>David James Sample<small>Ph.D., P.E., BC.WRE, M.ASCE</small></li><li>Kody Schouten<small>M.Eng, P.E., CFM</small></li><li>Michelle Simon<small>Ph.D., P.E.</small></li><li>David William Spelman<small>Ph.D., P.E., M.ASCE</small></li><li>Scott Struck<small>Ph.D., F.EWRI, M.ASCE</small></li><li>Robert Guy Traver<small>Ph.D., P.E., BC.WRE, F.EWRI, F.ASCE</small></li><li>Bridget Wadzuk<small>Ph.D., A.M.ASCE</small></li><li>Thomas Michael Walski<small>Ph.D., P.E., F.EWRI, F.ASCE</small></li><li>K. Zhang</li></ul>
     </div>
   </section>
 
-  <section class="section" id="leadership">
-    <div class="container">
-      <div class="section-head split reveal">
-        <div>
-          <span class="eyebrow">People</span>
-          <h2>The committee</h2>
-        </div>
-        <p>Committee officers organize meetings and support the task committees. The direction of the committee comes from its members.</p>
+  <section class="band ocean" id="join">
+    <div class="wrap join">
+      <div>
+        <h2>Help shape the future of stormwater modeling.</h2>
+        <p>We welcome new members at every career stage, from students and researchers to consultants, software developers and agency reviewers.</p>
+        <ul><li>Join a task committee and help produce a real deliverable</li><li>Present a Modeler Minute at an upcoming meeting</li><li>Contribute tutorials, benchmark models or data sources</li></ul>
+        <div class="btns"><a class="btn btn-white" href="mailto:contact@ewri-stormwater.org?subject=Joining%20the%20Stormwater%20Modeling%20Committee">Email the committee</a><a class="btn btn-ghost" href="https://www.youtube.com/@StormwaterModelingEWRI/playlists">Watch our talks</a></div>
+        <p class="addr">contact@ewri-stormwater.org</p>
       </div>
-
-      <div class="leaders officers">
-        <article class="person reveal">
-          <div class="person-photo"><img src="assets/img/members/erica.jpg" alt="Portrait of Erica McKenzie" loading="lazy" width="320" height="320"></div>
-          <span class="role">Chair</span>
-          <h3>Erica McKenzie</h3>
-          <p>Ph.D., Associate Professor, Temple University</p>
-        </article>
-        <article class="person reveal">
-          <div class="person-photo"><img src="assets/img/members/mike.jpg" alt="Portrait of Michael Gregory" loading="lazy" width="320" height="320"></div>
-          <span class="role">Vice Chair</span>
-          <h3>Michael Gregory</h3>
-          <p>Water Resources Engineer, CHI</p>
-        </article>
-        <article class="person reveal">
-          <div class="person-photo"><img src="assets/img/members/scott-jeffers.jpg" alt="Portrait of Scott Jeffers" loading="lazy" width="320" height="320"></div>
-          <span class="role">Secretary</span>
-          <h3>Scott Jeffers</h3>
-          <p>President, Anthropocene Engineering</p>
-        </article>
-        <article class="person reveal">
-          <div class="person-photo"><img src="assets/img/members/haseeb.jpg" alt="Portrait of Haseeb Payab" loading="lazy" width="320" height="320"></div>
-          <span class="role">Technical Liaison</span>
-          <h3><a href="https://www.linkedin.com/in/haseeb-payab-4a71992b/" target="_blank" rel="noopener">Haseeb Payab</a></h3>
-          <p>Drexel University</p>
-        </article>
-      </div>
-
-      <div class="sub-head reveal"><h3>Past chairs &amp; advisors</h3></div>
-      <div class="leaders">
-        <article class="person reveal">
-          <div class="person-photo"><img src="assets/img/members/dayton.jpg" alt="Portrait of Dayton Marchese" loading="lazy" width="320" height="320"></div>
-          <span class="role">Past Chair</span>
-          <h3>Dayton Marchese</h3>
-          <p>P.E., OptiRTC</p>
-        </article>
-        <article class="person reveal">
-          <div class="person-photo"><img src="assets/img/members/sample.jpg" alt="Portrait of David J. Sample" loading="lazy" width="320" height="320"></div>
-          <span class="role">Past Chair</span>
-          <h3>David J. Sample</h3>
-          <p>Ph.D., P.E., Professor, Virginia Tech</p>
-        </article>
-        <article class="person reveal">
-          <div class="person-photo"><img src="assets/img/members/traver.jpg" alt="Portrait of Robert Traver" loading="lazy" width="320" height="320"></div>
-          <span class="role">Past Chair</span>
-          <h3>Robert Traver</h3>
-          <p>Ph.D., P.E., Professor, Villanova University</p>
-        </article>
-        <article class="person reveal">
-          <div class="person-photo"><img src="assets/img/members/shirley.jpg" alt="Portrait of Shirley Clark" loading="lazy" width="320" height="320"></div>
-          <span class="role">Past President, ASCE EWRI</span>
-          <h3>Shirley Clark</h3>
-          <p>Ph.D., P.E., Distinguished Professor, Penn State Harrisburg</p>
-        </article>
-      </div>
-
-      <div class="sub-head reveal"><h3>Content contributors</h3></div>
-      <div class="leaders">
-        <article class="person reveal">
-          <div class="person-photo"><img src="assets/img/members/bob.jpg" alt="Portrait of Robert (Bob) Dickinson" loading="lazy" width="320" height="320"></div>
-          <span class="role">Content contributor</span>
-          <h3>Robert (Bob) Dickinson</h3>
-          <p>Water Technologist, Autodesk</p>
-        </article>
-        <article class="person reveal">
-          <div class="person-photo"><img src="assets/img/members/mitch.jpg" alt="Portrait of Mitch Heineman" loading="lazy" width="320" height="320"></div>
-          <span class="role">Content contributor</span>
-          <h3>Mitch Heineman</h3>
-          <p>Collection Systems Leader, CDM Smith</p>
-        </article>
-        <article class="person reveal">
-          <div class="person-photo"><img src="assets/img/members/bryant.jpg" alt="Portrait of Bryant McDonnell" loading="lazy" width="320" height="320"></div>
-          <span class="role">Content contributor</span>
-          <h3>Bryant McDonnell</h3>
-          <p>Principal, Hydroinformatics LLC</p>
-        </article>
-      </div>
-
-      <div class="sub-head reveal"><h3>Committee members</h3><span>47 members</span></div>
-      <ul class="roster reveal">
-          <li>Elie George Araj<span>P.E., C.Eng, BC.WRE, M.ASCE</span></li>
-          <li>Tom Batroney<span>P.E., M.ASCE</span></li>
-          <li>Azadeh Akhavan Bloorchian-Verschuyl<span>Ph.D., A.M.ASCE</span></li>
-          <li>Angela Marie Brackbill<span>A.M.ASCE</span></li>
-          <li>Robert Walter Carr<span>P.E., M.ASCE</span></li>
-          <li>Daniel Christian<span>P.E., BC.WRE, M.ASCE</span></li>
-          <li>Shirley E. Clark<span>Ph.D., P.E., BC.WRE, F.EWRI, F.ASCE</span></li>
-          <li>Robert Edgar Dickinson, Jr.<span>EIT, A.M.ASCE</span></li>
-          <li>Akshay Dumbre<span>P.E., PMP, M.ASCE</span></li>
-          <li>Thomas Andrew Earles<span>M.ASCE</span></li>
-          <li>Ali Ebrahimian<span>Ph.D.</span></li>
-          <li>Elizabeth Anne Fassman-Beck<span>Ph.D., M.ASCE</span></li>
-          <li>David Fortune</li>
-          <li>Michael Gregory</li>
-          <li>Saki Handa<span>P.E., ENV SP, M.ASCE</span></li>
-          <li>Mitchell Cary Heineman<span>P.E., BC.WRE, M.ASCE</span></li>
-          <li>Ruth Ayn Hocker<span>P.E., R.Eng, BC.WRE, M.ASCE</span></li>
-          <li>Ben R. Hodges</li>
-          <li>Shawn Huang<span>Aff.M.ASCE</span></li>
-          <li>Scott Jeffers</li>
-          <li>Stephanie Johnson</li>
-          <li>Ari Jong-Levinger<span>SCCWRP</span></li>
-          <li>Bill Lucas</li>
-          <li>Dayton Marchese<span>P.E.</span></li>
-          <li>Gary Dean Martens<span>P.E., M.ASCE</span></li>
-          <li>Arash Massoudieh<span>Aff.M.ASCE</span></li>
-          <li>Bryant McDonnell</li>
-          <li>Erica R. McKenzie</li>
-          <li>Daniel E. Medina<span>Ph.D., P.E., M.ASCE</span></li>
-          <li>Thomas Patrick O'Connor<span>P.E., F.ASCE</span></li>
-          <li>Haseeb Payab</li>
-          <li>Linda D. Pechacek<span>P.E., F.EWRI, M.ASCE</span></li>
-          <li>Aaron Poresky<span>P.E.</span></li>
-          <li>Marcus Mahan Quigley<span>P.E., BC.WRE, M.ASCE</span></li>
-          <li>Christopher J. Ranck<span>P.E., BCEE, ENV SP, BC.WRE</span></li>
-          <li>Robert John Ryan<span>Ph.D., P.E., BC.WRE, M.ASCE</span></li>
-          <li>K. Majid Sadeghi<span>Ph.D., P.E., BC.WRE, M.ASCE</span></li>
-          <li>Aly Salem<span>S.M.ASCE</span></li>
-          <li>David James Sample<span>Ph.D., P.E., BC.WRE, M.ASCE</span></li>
-          <li>Kody Schouten<span>M.Eng, P.E., CFM</span></li>
-          <li>Michelle Simon<span>Ph.D., P.E.</span></li>
-          <li>David William Spelman<span>Ph.D., P.E., M.ASCE</span></li>
-          <li>Scott Struck<span>Ph.D., F.EWRI, M.ASCE</span></li>
-          <li>Robert Guy Traver<span>Ph.D., P.E., BC.WRE, F.EWRI, F.ASCE</span></li>
-          <li>Bridget Wadzuk<span>Ph.D., A.M.ASCE</span></li>
-          <li>Thomas Michael Walski<span>Ph.D., P.E., F.EWRI, F.ASCE</span></li>
-          <li>K. Zhang</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="section soft" id="join">
-    <div class="container">
-      <div class="cta reveal on-dark">
-        <div class="wave-field" data-lines="28"></div>
-        <div>
-          <span class="eyebrow light">Get involved</span>
-          <h2>Help shape the future of stormwater modeling.</h2>
-          <p>We welcome new members at every career stage, from students and researchers to consultants, software developers and agency reviewers.</p>
-          <ul class="cta-list">
-            <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-check"></use></svg><span>Join a task committee and help produce a real deliverable</span></li>
-            <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-check"></use></svg><span>Present a <em>Modeler Minute</em> at an upcoming meeting</span></li>
-            <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-check"></use></svg><span>Contribute tutorials, benchmark models or data sources</span></li>
-          </ul>
-        </div>
-        <div class="cta-actions">
-          <a class="btn btn-light" href="mailto:contact@ewri-stormwater.org?subject=Joining%20the%20Stormwater%20Modeling%20Committee">Email the committee <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"></use></svg></a>
-          <a class="btn btn-ghost-light" href="https://www.youtube.com/@StormwaterModelingEWRI" target="_blank" rel="noopener">See our talks <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-external"></use></svg></a>
-        </div>
-      </div>
+      <img class="mark" src="assets/img/logo-white.png" alt="Stormwater Modeling Committee, ASCE EWRI logo" width="400" height="520" loading="lazy">
     </div>
   </section>
 </main>
-<div class="footer-rule" aria-hidden="true"></div>
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a class="brand" href="index.html">
-          <img src="assets/img/mark-simple.svg" alt="" width="40" height="40">
-          <span class="brand-text">
-            <span class="brand-name">Stormwater Modeling Committee</span>
-            <span class="brand-org">ASCE | EWRI</span>
-          </span>
-        </a>
-        <p>A technical committee of the Urban Water Resources Research Council within the Environmental &amp; Water Resources Institute (EWRI) of the American Society of Civil Engineers.</p>
-        <div class="socials">
-          <a href="mailto:contact@ewri-stormwater.org" aria-label="Email the committee"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-mail"></use></svg></a>
-          <a href="https://www.youtube.com/@StormwaterModelingEWRI" aria-label="YouTube channel" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-youtube"></use></svg></a>
-          <a href="https://github.com/scott-jeffers/ewri-stormwater-committee" aria-label="Website source on GitHub" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-github"></use></svg></a>
-        </div>
-      </div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
       <div>
-        <h4>Committee</h4>
-        <ul>
-          <li><a href="#projects">Task committees</a></li>
-          <li><a href="#conferences">Events</a></li>
-          <li><a href="activity.html">Member activity</a></li>
-          <li><a href="#meeting-notes">Meeting notes</a></li>
-          <li><a href="#leadership">People</a></li>
-        </ul>
+        <a class="brand" href="index.html"><img src="assets/img/mark-simple.svg" alt="" width="36" height="36"><span><b>Stormwater Modeling Committee</b><small>ASCE | EWRI</small></span></a>
+        <p>A technical committee of the Urban Water Resources Research Council within the Environmental &amp; Water Resources Institute of the American Society of Civil Engineers.</p>
       </div>
-      <div>
-        <h4>Resources</h4>
-        <ul>
-          <li><a href="Resources/data-sources.html">Data sources</a></li>
-          <li><a href="https://www.epa.gov/water-research/storm-water-management-model-swmm" target="_blank" rel="noopener">EPA SWMM</a></li>
-          <li><a href="https://www.youtube.com/@StormwaterModelingEWRI" target="_blank" rel="noopener">Video library</a></li>
-          <li><a href="#resources">All resources</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Connect</h4>
-        <ul>
-          <li><a href="mailto:contact@ewri-stormwater.org">contact@ewri-stormwater.org</a></li>
-          <li><a href="#join">Join the committee</a></li>
-          <li><a href="https://www.asce.org/communities/institutes-and-technical-groups/environmental-and-water-resources-institute" target="_blank" rel="noopener">ASCE EWRI</a></li>
-        </ul>
-      </div>
+      <div><h4>Committee</h4><ul><li><a href="index.html#initiatives">Task committees</a></li><li><a href="activity.html">Member activity</a></li><li><a href="index.html#events">Events</a></li><li><a href="index.html#notes">Meeting notes</a></li><li><a href="index.html#people">People</a></li></ul></div>
+      <div><h4>Resources</h4><ul><li><a href="Resources/data-sources.html">Data sources</a></li><li><a href="https://www.epa.gov/water-research/storm-water-management-model-swmm">EPA SWMM</a></li><li><a href="https://www.youtube.com/@StormwaterModelingEWRI">Video library</a></li><li><a href="index.html#resources">All resources</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="mailto:contact@ewri-stormwater.org">contact@ewri-stormwater.org</a></li><li><a href="index.html#join">Join the committee</a></li><li><a href="https://www.asce.org/communities/institutes-and-technical-groups/environmental-and-water-resources-institute">ASCE EWRI</a></li><li><a href="https://github.com/scott-jeffers/ewri-stormwater-committee">Site source on GitHub</a></li></ul></div>
     </div>
-    <div class="footer-bottom">
-      <span>© 2026 ASCE EWRI Stormwater Modeling Committee</span>
-      <span>Maintained by committee volunteers. Not an official ASCE publication.</span>
-    </div>
+    <div class="legal"><span>© 2026 ASCE EWRI Stormwater Modeling Committee</span><span>Maintained by committee volunteers. Not an official ASCE publication.</span></div>
   </div>
 </footer>
 </body>
