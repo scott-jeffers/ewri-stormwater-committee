@@ -387,7 +387,7 @@ p { margin: 0 0 1em; }
 
 /* Phones: the lines flow around the committee mark above the headline */
 
-@media (max-width: 859px) { .hero { padding: 104px 0 112px; } .hero > .wrap { padding-left: 32px; padding-right: 32px; } }
+@media (max-width: 859px) { .hero { padding: 96px 0 176px; } .hero > .wrap { padding-right: max(56px, 16vw); } .hero h1 { font-size: min(10.2vw, 64px); } }
 }
 .ink a.btn-white, .ocean a.btn-white { color: var(--ink); }
 
