@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-11T20:58Z",
+ "updated": "2026-12-13T10:25Z",
  "status": {
-  "publication": "ok (79)",
-  "software": "ok (23)",
-  "video": "ok (8)"
+  "publication": "ok (78)",
+  "software": "ok (32)",
+  "video": "ok (16)"
  },
  "photos": {
   "David Sample": "assets/img/members/sample.jpg",
@@ -26,6 +26,17 @@
   {
    "type": "video",
    "members": [
+    "Caleb Buahin"
+   ],
+   "title": "Particle Tracking Module in SWMM2D",
+   "where": "Open-Source SWMM 6",
+   "date": "2026-12-12",
+   "url": "https://www.youtube.com/watch?v=FiL7DZc2B84",
+   "thumb": "https://i.ytimg.com/vi/FiL7DZc2B84/mqdefault.jpg"
+  },
+  {
+   "type": "video",
+   "members": [
     "Scott Jeffers"
    ],
    "title": "Saturday SWMM demo - Alpha Release",
@@ -44,6 +55,39 @@
    "where": "GitHub release",
    "date": "2026-12-09",
    "url": "https://github.com/scott-jeffers/saturday-swmm/releases/tag/v0.64.0"
+  },
+  {
+   "type": "video",
+   "members": [
+    "Caleb Buahin"
+   ],
+   "title": "Sneak peek at new 3D visualiztion and editing in SWMMVis",
+   "where": "Open-Source SWMM 6",
+   "date": "2026-12-08",
+   "url": "https://www.youtube.com/watch?v=cUS3qlEx5Tw",
+   "thumb": "https://i.ytimg.com/vi/cUS3qlEx5Tw/mqdefault.jpg"
+  },
+  {
+   "type": "video",
+   "members": [
+    "Caleb Buahin"
+   ],
+   "title": "Openswmm-mentor, Open-Source SWMM6 (SWMM2D)",
+   "where": "Open-Source SWMM 6",
+   "date": "2026-12-08",
+   "url": "https://www.youtube.com/watch?v=ZNNPTmDoRaM",
+   "thumb": "https://i.ytimg.com/vi/ZNNPTmDoRaM/mqdefault.jpg"
+  },
+  {
+   "type": "software",
+   "members": [
+    "Caleb Buahin"
+   ],
+   "title": "New open-source project: hydrocouple.gui.python",
+   "summary": "SWMMVis Automation: Python scripting, tools and coupling for SWMMVis",
+   "where": "GitHub",
+   "date": "2026-12-06",
+   "url": "https://github.com/HydroCouple/hydrocouple.gui.python"
   },
   {
    "type": "video",
@@ -78,6 +122,28 @@
    "url": "https://doi.org/10.3390/w18233006"
   },
   {
+   "type": "software",
+   "members": [
+    "Caleb Buahin"
+   ],
+   "title": "openswmm.engine.wasm v6.0.0-alpha.4.dev.3",
+   "summary": "Web assembly bindings for the Open-Source SWMM Engine",
+   "where": "GitHub release",
+   "date": "2026-11-29",
+   "url": "https://github.com/HydroCouple/openswmm.engine.wasm/releases/tag/v6.0.0-alpha.4.dev.3"
+  },
+  {
+   "type": "software",
+   "members": [
+    "Caleb Buahin"
+   ],
+   "title": "openswmm.engine.wasm v6.0.0-alpha.4",
+   "summary": "Web assembly bindings for the Open-Source SWMM Engine",
+   "where": "GitHub release",
+   "date": "2026-11-28",
+   "url": "https://github.com/HydroCouple/openswmm.engine.wasm/releases/tag/v6.0.0-alpha.4"
+  },
+  {
    "type": "publication",
    "members": [
     "Elizabeth Fassman-Beck"
@@ -86,6 +152,17 @@
    "where": "Journal of Sustainable Water in the Built Environment",
    "date": "2026-11-26",
    "url": "https://doi.org/10.1061/jswbay.sweng-769"
+  },
+  {
+   "type": "video",
+   "members": [
+    "Caleb Buahin"
+   ],
+   "title": "Open-Source SWMM WASM Bindings for Web-Based Simulations",
+   "where": "Open-Source SWMM 6",
+   "date": "2026-11-26",
+   "url": "https://www.youtube.com/watch?v=WL1jIxw2anY",
+   "thumb": "https://i.ytimg.com/vi/WL1jIxw2anY/mqdefault.jpg"
   },
   {
    "type": "software",
@@ -101,6 +178,17 @@
   {
    "type": "software",
    "members": [
+    "Caleb Buahin"
+   ],
+   "title": "openswmm.engine.wasm v6.0.0-alpha.4.dev.2",
+   "summary": "Web assembly bindings for the Open-Source SWMM Engine",
+   "where": "GitHub release",
+   "date": "2026-11-19",
+   "url": "https://github.com/HydroCouple/openswmm.engine.wasm/releases/tag/v6.0.0-alpha.4.dev.2"
+  },
+  {
+   "type": "software",
+   "members": [
     "Robert Dickinson"
    ],
    "title": "New open-source project: swmm-second-brain",
@@ -108,6 +196,50 @@
    "where": "GitHub",
    "date": "2026-11-14",
    "url": "https://github.com/dickinsonre/swmm-second-brain"
+  },
+  {
+   "type": "video",
+   "members": [
+    "Caleb Buahin"
+   ],
+   "title": "Finite Volume and the Full-Pipe Problem | FV_PRESSURIZED_IMPLICIT in Open-Source SWMM 6",
+   "where": "Open-Source SWMM 6",
+   "date": "2026-11-09",
+   "url": "https://www.youtube.com/watch?v=YIdh0FSx-cU",
+   "thumb": "https://i.ytimg.com/vi/YIdh0FSx-cU/mqdefault.jpg"
+  },
+  {
+   "type": "video",
+   "members": [
+    "Caleb Buahin"
+   ],
+   "title": "Picard, Semi-Implicit and Anderson: How SWMM's Dynamic Wave Chases an Answer",
+   "where": "Open-Source SWMM 6",
+   "date": "2026-11-09",
+   "url": "https://www.youtube.com/watch?v=esPUO7suueY",
+   "thumb": "https://i.ytimg.com/vi/esPUO7suueY/mqdefault.jpg"
+  },
+  {
+   "type": "video",
+   "members": [
+    "Caleb Buahin"
+   ],
+   "title": "How SWMM's Dynamic Wave Solves a Time Step, With No Calculus | Rates, Slopes and the Jacobian",
+   "where": "Open-Source SWMM 6",
+   "date": "2026-11-09",
+   "url": "https://www.youtube.com/watch?v=gCwUL9JA0Xk",
+   "thumb": "https://i.ytimg.com/vi/gCwUL9JA0Xk/mqdefault.jpg"
+  },
+  {
+   "type": "video",
+   "members": [
+    "Caleb Buahin"
+   ],
+   "title": "Open-Source SWMM6 (SWMM2D) Coupling 1D-2D",
+   "where": "Open-Source SWMM 6",
+   "date": "2026-11-02",
+   "url": "https://www.youtube.com/watch?v=iXUnH4oynXE",
+   "thumb": "https://i.ytimg.com/vi/iXUnH4oynXE/mqdefault.jpg"
   },
   {
    "type": "publication",
@@ -202,6 +334,17 @@
    "url": "https://doi.org/10.1038/s41598-026-67716-2"
   },
   {
+   "type": "software",
+   "members": [
+    "Caleb Buahin"
+   ],
+   "title": "New open-source project: HydroCoupleOgc",
+   "summary": "OGC web service clients — WMS, WMTS, WCS, WFS, XYZ and ArcGIS REST",
+   "where": "GitHub",
+   "date": "2026-08-31",
+   "url": "https://github.com/HydroCouple/HydroCoupleOgc"
+  },
+  {
    "type": "publication",
    "members": [
     "Bridget Wadzuk"
@@ -243,6 +386,17 @@
    "url": "https://github.com/dickinsonre/gist-lab"
   },
   {
+   "type": "software",
+   "members": [
+    "Caleb Buahin"
+   ],
+   "title": "New open-source project: openswmm.lab",
+   "summary": "Tutorials and notebooks for the open source swmm engine",
+   "where": "GitHub",
+   "date": "2026-08-10",
+   "url": "https://github.com/HydroCouple/openswmm.lab"
+  },
+  {
    "type": "publication",
    "members": [
     "Shirley Clark"
@@ -251,6 +405,17 @@
    "where": "JAWRA Journal of the American Water Resources Association",
    "date": "2026-08-01",
    "url": "https://doi.org/10.1111/1752-1688.70147"
+  },
+  {
+   "type": "software",
+   "members": [
+    "Caleb Buahin"
+   ],
+   "title": "New open-source project: openswmm.engine.wasm",
+   "summary": "Web assembly bindings for the Open-Source SWMM Engine",
+   "where": "GitHub",
+   "date": "2026-08-01",
+   "url": "https://github.com/HydroCouple/openswmm.engine.wasm"
   },
   {
    "type": "software",
@@ -637,6 +802,28 @@
    "url": "https://doi.org/10.1061/9780784486931.051"
   },
   {
+   "type": "software",
+   "members": [
+    "Caleb Buahin"
+   ],
+   "title": "New open-source project: openswmm.gymnasium",
+   "summary": "A reinforcement learning framework for the SWMM engine",
+   "where": "GitHub",
+   "date": "2026-04-12",
+   "url": "https://github.com/HydroCouple/openswmm.gymnasium"
+  },
+  {
+   "type": "software",
+   "members": [
+    "Caleb Buahin"
+   ],
+   "title": "New open-source project: openswmm.mcp",
+   "summary": "An MCP server for the OpenSWMM engine",
+   "where": "GitHub",
+   "date": "2026-04-11",
+   "url": "https://github.com/HydroCouple/openswmm.mcp"
+  },
+  {
    "type": "publication",
    "members": [
     "Elizabeth Fassman-Beck"
@@ -719,16 +906,6 @@
    "where": "Urban Water Journal",
    "date": "2026-03-11",
    "url": "https://doi.org/10.1080/1573062x.2026.2641088"
-  },
-  {
-   "type": "publication",
-   "members": [
-    "Elizabeth Fassman-Beck"
-   ],
-   "title": "Automated detection of illicit discharges in storm drains using a distributed network of low-cost IoT sensors",
-   "where": "Figshare",
-   "date": "2026-03-11",
-   "url": "https://doi.org/10.6084/m9.figshare.31649004"
   },
   {
    "type": "publication",
