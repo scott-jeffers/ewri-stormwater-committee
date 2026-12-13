@@ -1,127 +1,203 @@
-/* ASCE EWRI Stormwater Modeling Committee — site behaviour */
+/* ASCE EWRI Stormwater Modeling Committee: menu, streamlines, member activity */
 (function () {
-  document.documentElement.classList.remove('no-js');
+  'use strict';
 
-  /* ---------- Header: scrolled state + mobile menu ---------- */
-  var header = document.querySelector('.site-header');
-  var toggle = document.querySelector('.nav-toggle');
-  var mobile = document.getElementById('mobile-nav');
-
-  function onScroll() {
-    if (!header) return;
-    header.classList.toggle('is-scrolled', window.scrollY > 8);
-  }
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
-
-  function setMenu(open) {
-    if (!mobile || !toggle) return;
-    mobile.classList.toggle('is-open', open);
-    header.classList.toggle('menu-open', open);
-    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    var use = toggle.querySelector('use');
-    if (use) {
-      var base = use.getAttribute('href').split('#')[0];
-      use.setAttribute('href', base + (open ? '#i-x' : '#i-menu'));
-    }
-  }
-  if (toggle) {
-    toggle.addEventListener('click', function () { setMenu(!mobile.classList.contains('is-open')); });
-    mobile.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+  /* ---------- Menu ---------- */
+  var btn = document.querySelector('.menu-btn'), drawer = document.getElementById('drawer');
+  if (btn && drawer) {
+    var setOpen = function (open) {
+      drawer.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.querySelector('span').textContent = open ? 'Close' : 'Menu';
+    };
+    btn.addEventListener('click', function () { setOpen(!drawer.classList.contains('open')); });
+    drawer.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
   }
 
-  /* ---------- Reveal on scroll ---------- */
-  var reveals = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); }
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
-    reveals.forEach(function (el) { io.observe(el); });
-  } else {
-    reveals.forEach(function (el) { el.classList.add('is-visible'); });
-  }
-
-  /* ---------- Wave field (brand motif drawn from the committee mark) ---------- */
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* ---------- Streamlines ----------
+     Uniform flow past an elliptical obstacle (potential flow past a cylinder,
+     stretched). Stream function in obstacle units: psi = X (1 - 1 / (X^2 + Y^2)).
+     Each line keeps its far-field offset X0 and bends around the obstacle. */
   var NS = 'http://www.w3.org/2000/svg';
-  var uid = 0;
-
-  function buildField(el) {
-    var n = parseInt(el.getAttribute('data-lines') || '34', 10);
-    var animate = el.hasAttribute('data-animate') && !reduce;
-    var W = 1000, H = 1000, STEPS = 48;
-    var svg = document.createElementNS(NS, 'svg');
-    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-    svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
-    svg.setAttribute('aria-hidden', 'true');
-    svg.setAttribute('focusable', 'false');
-    svg.style.width = '100%';
-    svg.style.height = '100%';
-    var id = 'wf-grad-' + (++uid);
-    var defs = document.createElementNS(NS, 'defs');
-    var g = document.createElementNS(NS, 'linearGradient');
-    g.setAttribute('id', id); g.setAttribute('gradientUnits', 'userSpaceOnUse');
-    g.setAttribute('x1', '0'); g.setAttribute('y1', '0'); g.setAttribute('x2', String(W)); g.setAttribute('y2', '0');
-    [['0', '#0a91bd'], ['0.45', '#00aadb'], ['0.75', '#2bb3a0'], ['1', '#5dba7d']].forEach(function (s) {
-      var st = document.createElementNS(NS, 'stop'); st.setAttribute('offset', s[0]); st.setAttribute('stop-color', s[1]); g.appendChild(st);
-    });
-    defs.appendChild(g); svg.appendChild(defs);
-
-    var paths = [];
-    for (var i = 0; i < n; i++) {
-      var p = document.createElementNS(NS, 'path');
-      var t = i / (n - 1);
-      p.setAttribute('fill', 'none');
-      p.setAttribute('stroke', 'url(#' + id + ')');
-      p.setAttribute('stroke-width', (11 - 8.5 * t).toFixed(2));
-      p.setAttribute('stroke-linecap', 'butt');
-      svg.appendChild(p);
-      paths.push(p);
-    }
-
-    function draw(time) {
-      var phase = time * 0.00018;
-      var center = 500 + Math.sin(phase) * 70;
-      var sigma = 230 + Math.sin(phase * 0.7 + 1) * 30;
-      for (var i = 0; i < n; i++) {
-        var t = i / (n - 1);
-        var x0 = 20 + t * (W - 40);
-        // bulge strongest toward the middle-right columns, like the mark
-        var amp = 95 * Math.sin(Math.PI * Math.min(1, t * 1.15)) * (0.85 + 0.15 * Math.sin(phase * 1.3 + t * 3));
-        var d = '';
-        for (var s = 0; s <= STEPS; s++) {
-          var y = -20 + (s / STEPS) * (H + 40);
-          var g1 = Math.exp(-Math.pow((y - center) / sigma, 2));
-          var ripple = Math.sin(y / 140 + phase * 2 + t * 2) * 6 * t;
-          var x = x0 + amp * g1 + ripple;
-          d += (s === 0 ? 'M' : 'L') + x.toFixed(1) + ' ' + y.toFixed(1);
-        }
-        paths[i].setAttribute('d', d);
+  var RAMP = [[0, [10, 145, 189]], [0.42, [0, 170, 219]], [0.72, [43, 179, 160]], [1, [93, 186, 125]]];
+  function rampAt(t) {
+    for (var i = 1; i < RAMP.length; i++) {
+      if (t <= RAMP[i][0]) {
+        var a = RAMP[i - 1], b = RAMP[i], k = (t - a[0]) / (b[0] - a[0]);
+        return 'rgb(' + [0, 1, 2].map(function (j) { return Math.round(a[1][j] + (b[1][j] - a[1][j]) * k); }).join(',') + ')';
       }
     }
-    draw(0);
-    el.appendChild(svg);
-
-    if (animate) {
-      var running = false, last = 0, raf = null;
-      function loop(ts) {
-        if (!running) return;
-        if (ts - last > 33) { draw(ts); last = ts; }
-        raf = requestAnimationFrame(loop);
-      }
-      if ('IntersectionObserver' in window) {
-        new IntersectionObserver(function (es) {
-          es.forEach(function (e) {
-            if (e.isIntersecting && !running) { running = true; raf = requestAnimationFrame(loop); }
-            else if (!e.isIntersecting && running) { running = false; cancelAnimationFrame(raf); }
-          });
-        }).observe(el);
-      }
-    }
+    return 'rgb(93,186,125)';
   }
-  document.querySelectorAll('.wave-field').forEach(buildField);
+  function solve(X0, Y) {
+    var s = X0 < 0 ? -1 : 1, x0 = Math.abs(X0);
+    var lo = Math.max(x0, Math.sqrt(Math.max(0, 1 - Y * Y)) + 1e-6), hi = lo + 4;
+    for (var i = 0; i < 30; i++) {
+      var m = (lo + hi) / 2, f = m - m / (m * m + Y * Y) - x0;
+      if (f > 0) hi = m; else lo = m;
+    }
+    return s * (lo + hi) / 2;
+  }
+  function streamlines(box) {
+    var host = box.querySelector('.flow');
+    if (!host) return;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var drawn = false, lastW = 0;
+    function render() {
+      var W = host.clientWidth, H = host.clientHeight;
+      if (!W || !H || W === lastW) return;
+      lastW = W;
+      var hr = host.getBoundingClientRect(), cx, cy, a, b, mark = box.querySelector('.flow-mark');
+      var narrow = W < 860 && mark;
+      if (host.getAttribute('data-around') === 'edge') {
+        cx = -H * 0.15; cy = H * 0.55; a = b = H * 0.62;
+      } else if (narrow) {
+        var mr = mark.getBoundingClientRect();
+        cx = mr.left - hr.left + mr.width / 2; cy = mr.top - hr.top + mr.height / 2;
+        a = b = mr.width * 0.78;
+      } else {
+        var el = box.querySelector(host.getAttribute('data-around') || '.hero-text'), L = 1e9, R = -1e9, T = 1e9, B = -1e9;
+        Array.prototype.forEach.call(el.children, function (c) { var r = c.getBoundingClientRect(); if (!r.width) return; L = Math.min(L, r.left); R = Math.max(R, r.right); T = Math.min(T, r.top); B = Math.max(B, r.bottom); });
+        if (L > R) { var t = el.getBoundingClientRect(); L = t.left; R = t.right; T = t.top; B = t.bottom; }
+        cx = (L + R) / 2 - hr.left; cy = (T + B) / 2 - hr.top;
+        a = (R - L) / 2 * 1.42 + 18; b = (B - T) / 2 * 1.42 + 18;
+      }
+      var gap = W < 700 ? 12 : 15, out = '';
+      for (var x0 = gap / 2; x0 < W; x0 += gap) {
+        var X0 = (x0 - cx) / a;
+        if (Math.abs(X0) < 0.035) continue;
+        var d = '';
+        for (var y = -12; y <= H + 12; y += 7) {
+          var x = cx + solve(X0, (y - cy) / b) * a;
+          d += (d ? 'L' : 'M') + x.toFixed(1) + ' ' + y;
+        }
+        var tt = x0 / W;
+        out += '<path d="' + d + '" stroke="' + rampAt(tt) + '" stroke-width="' + (3.1 - 1.7 * tt).toFixed(2) + '" stroke-opacity="0.9"/>';
+      }
+      host.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true" focusable="false">' + out + '</svg>';
+      if (!drawn && !reduce && host.hasAttribute('data-pour')) {
+        host.querySelectorAll('path').forEach(function (p, i) {
+          var len = Math.ceil(p.getTotalLength());
+          p.style.setProperty('--len', len);
+          p.style.animationDelay = (Math.abs(i - 20) * 0.012).toFixed(3) + 's';
+        });
+        host.classList.add('draw');
+      }
+      drawn = true;
+    }
+    var t;
+    window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(render, 120); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(render); else render();
+  }
+  document.querySelectorAll('[data-flow]').forEach(streamlines);
+
+  /* ---------- Member activity ---------- */
+  var roots = document.querySelectorAll('[data-wall]');
+  if (!roots.length) return;
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var TYPES = ['publication', 'software', 'video'];
+  var NAMES = { publication: ['paper', 'papers'], software: ['open-source release', 'open-source releases'], video: ['video', 'videos'] };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function safe(u) { return /^https?:\/\//i.test(u) ? u : '#'; }
+  function parse(iso) { var p = iso.slice(0, 10).split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function monday(d) { var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; }
+  function key(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function fmtY(d) { return MON[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear(); }
+  function summary(c) {
+    var p = TYPES.filter(function (t) { return c[t]; }).map(function (t) { return c[t] + ' ' + NAMES[t][c[t] === 1 ? 0 : 1]; });
+    return p.length ? p.join(', ') : 'nothing new';
+  }
+  function row(it) {
+    return '<a class="item" href="' + esc(safe(it.url)) + '" target="_blank" rel="noopener">' +
+      '<time datetime="' + esc(it.date) + '">' + fmtY(parse(it.date)) + '</time>' +
+      '<i class="' + esc(it.type) + '" aria-hidden="true"></i>' +
+      '<span class="who">' + esc(it.members.join(', ')) + '</span>' +
+      '<span class="m"><span class="t">' + esc(it.title) + '</span>' + (it.where ? '<span class="w">' + esc(it.where) + '</span>' : '') + '</span></a>';
+  }
+  function rain(el, items, opts) {
+    var bars = el.querySelector('.rain-bars'), out = el.querySelector('.readout'), first = el.querySelector('.first');
+    var shown = 0, sel = '';
+    function draw() {
+      var n = window.innerWidth < 700 ? 26 : 52;
+      if (n === shown) return;
+      shown = n;
+      var end = monday(new Date()), weeks = [], by = {};
+      for (var i = n - 1; i >= 0; i--) {
+        var s = new Date(end); s.setDate(s.getDate() - 7 * i);
+        var w = { s: s, c: { publication: 0, software: 0, video: 0 }, n: 0 }; weeks.push(w); by[key(s)] = w;
+      }
+      items.forEach(function (it) { var w = by[key(monday(parse(it.date)))]; if (w && w.c[it.type] != null) { w.c[it.type]++; w.n++; } });
+      var max = Math.max.apply(null, [3].concat(weeks.map(function (w) { return w.n; }))), k = 0;
+      bars.innerHTML = weeks.map(function (w) {
+        var segs = TYPES.filter(function (t) { return w.c[t]; }).map(function (t) {
+          return '<span class="seg ' + t + '" style="height:calc(' + (w.c[t] / max * 96).toFixed(2) + '% - 2px);animation-delay:' + (k++ * 0.012).toFixed(3) + 's"></span>';
+        }).join('');
+        return '<button type="button" data-week="' + key(w.s) + '" aria-label="' + esc('Week of ' + fmtY(w.s) + ': ' + summary(w.c)) + '"' + (w.n ? '' : ' disabled') + '>' + segs + '</button>';
+      }).join('');
+      if (first) first.textContent = fmtY(weeks[0].s);
+      mark(sel);
+    }
+    function show(b) { out.textContent = b ? b.getAttribute('aria-label') : opts.idle; }
+    function mark(k2) { sel = k2 || ''; bars.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-week') === sel); }); }
+    bars.addEventListener('mouseover', function (e) { show(e.target.closest('button')); });
+    bars.addEventListener('focusin', function (e) { show(e.target.closest('button')); });
+    bars.addEventListener('mouseleave', function () { show(null); });
+    bars.addEventListener('focusout', function () { show(null); });
+    bars.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b && !b.disabled) { show(b); opts.pick(b.getAttribute('data-week')); } });
+    window.addEventListener('resize', draw);
+    draw(); show(null);
+    return { mark: mark };
+  }
+  function diverse(items, n) {
+    var picked = [], used = {}, rest = [];
+    items.forEach(function (it) { var m = it.members[0]; if (picked.length < n && !used[m]) { used[m] = 1; picked.push(it); } else rest.push(it); });
+    while (picked.length < n && rest.length) picked.push(rest.shift());
+    return picked.sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+  }
+
+  roots.forEach(function (root) {
+    var base = root.getAttribute('data-base') || '', mode = root.getAttribute('data-wall');
+    var feed = root.querySelector('.feed'), upd = root.querySelector('.updated'), chart = root.querySelector('.rain');
+    fetch(base + 'data/wall.json', { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (data) {
+        var items = (data.items || []).filter(function (i) { return i && i.title && i.date && i.members && i.members.length; })
+          .sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+        if (upd && data.updated) upd.textContent = 'Updated every day from OpenAlex, GitHub and YouTube. Last update ' + fmtY(parse(data.updated)) + '.';
+        if (mode === 'home') {
+          rain(chart, items, { idle: 'Point at a week to see what came out. Select it to open that week’s list.', pick: function (k) { location.href = base + 'activity.html#w-' + k; } });
+          feed.innerHTML = diverse(items, +(root.getAttribute('data-limit') || 8)).map(row).join('');
+          return;
+        }
+        var st = { type: 'all', member: 'all', week: '' };
+        var chips = root.querySelectorAll('[data-type]'), select = root.querySelector('#member'), count = root.querySelector('.count'), clear = root.querySelector('.clear');
+        var members = {};
+        items.forEach(function (i) { i.members.forEach(function (m) { members[m] = (members[m] || 0) + 1; }); });
+        Object.keys(members).sort(function (a, b) { return a.split(' ').pop().localeCompare(b.split(' ').pop()); }).forEach(function (m) {
+          var o = document.createElement('option'); o.value = m; o.textContent = m + ' (' + members[m] + ')'; select.appendChild(o);
+        });
+        function fromHash() { var m = location.hash.match(/^#w-(\d{4}-\d{2}-\d{2})$/); st.week = m ? m[1] : ''; }
+        function setHash() { history.replaceState(null, '', st.week ? '#w-' + st.week : location.pathname + location.search); }
+        var c;
+        function render() {
+          var list = items.filter(function (i) {
+            return (st.type === 'all' || i.type === st.type) && (st.member === 'all' || i.members.indexOf(st.member) > -1) && (!st.week || key(monday(parse(i.date))) === st.week);
+          });
+          feed.innerHTML = list.length ? list.map(row).join('') : '<p class="empty">Nothing matches these filters. Clear them to see everything.</p>';
+          count.textContent = list.length + (list.length === 1 ? ' item' : ' items') + (st.week ? ' in the week of ' + fmtY(parse(st.week)) : '');
+          chips.forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-type') === st.type ? 'true' : 'false'); });
+          clear.hidden = st.type === 'all' && st.member === 'all' && !st.week;
+          if (c) c.mark(st.week);
+        }
+        fromHash();
+        c = rain(chart, items, { idle: 'Each bar is one week. Select a week to filter the list.', pick: function (k) { st.week = st.week === k ? '' : k; setHash(); render(); } });
+        chips.forEach(function (x) { x.addEventListener('click', function () { st.type = x.getAttribute('data-type'); render(); }); });
+        select.addEventListener('change', function () { st.member = select.value; render(); });
+        clear.addEventListener('click', function () { st.type = 'all'; st.member = 'all'; st.week = ''; select.value = 'all'; setHash(); render(); });
+        window.addEventListener('hashchange', function () { fromHash(); render(); });
+        render();
+      })
+      .catch(function () { feed.innerHTML = '<p class="empty">Member activity didn’t load. Refresh the page to try again.</p>'; });
+  });
 })();
