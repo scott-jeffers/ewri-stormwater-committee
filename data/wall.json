@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T10:36Z",
+ "updated": "2026-12-19T10:06Z",
  "status": {
   "publication": "ok (77)",
   "software": "ok (31)",
@@ -23,6 +23,17 @@
   "Robert Traver": "assets/img/members/traver.jpg"
  },
  "items": [
+  {
+   "type": "video",
+   "members": [
+    "Caleb Buahin"
+   ],
+   "title": "Open-Source SWMM6 | EXACT geometry | Green's Theorem and Chebyshev Series",
+   "where": "Open-Source SWMM 6",
+   "date": "2026-12-19",
+   "url": "https://www.youtube.com/watch?v=m8S09r4eCmA",
+   "thumb": "https://i.ytimg.com/vi/m8S09r4eCmA/mqdefault.jpg"
+  },
   {
    "type": "video",
    "members": [
@@ -176,6 +187,16 @@
    "url": "https://github.com/dickinsonre/swmm5-xsect-lean"
   },
   {
+   "type": "publication",
+   "members": [
+    "Bridget Wadzuk"
+   ],
+   "title": "Environmental Microbiology and Nanotechnology in Action: 2026 Benjamin Franklin Medal in Civil Engineering presented to Pedro J.J. Alvarez, Ph.D., AAA&S, NA",
+   "where": "Journal of the Franklin Institute",
+   "date": "2026-11-23",
+   "url": "https://doi.org/10.1016/j.jfranklin.2026.109285"
+  },
+  {
    "type": "software",
    "members": [
     "Caleb Buahin"
@@ -229,27 +250,6 @@
    "date": "2026-11-09",
    "url": "https://www.youtube.com/watch?v=gCwUL9JA0Xk",
    "thumb": "https://i.ytimg.com/vi/gCwUL9JA0Xk/mqdefault.jpg"
-  },
-  {
-   "type": "video",
-   "members": [
-    "Caleb Buahin"
-   ],
-   "title": "Open-Source SWMM6 (SWMM2D) Coupling 1D-2D",
-   "where": "Open-Source SWMM 6",
-   "date": "2026-11-02",
-   "url": "https://www.youtube.com/watch?v=iXUnH4oynXE",
-   "thumb": "https://i.ytimg.com/vi/iXUnH4oynXE/mqdefault.jpg"
-  },
-  {
-   "type": "publication",
-   "members": [
-    "Bridget Wadzuk"
-   ],
-   "title": "Environmental Microbiology and Nanotechnology in Action: 2026 Benjamin Franklin Medal in Civil Engineering presented to Pedro J.J. Alvarez, Ph.D., AAA&S, NA",
-   "where": "Journal of the Franklin Institute",
-   "date": "2026-11-01",
-   "url": "https://doi.org/10.1016/j.jfranklin.2026.109285"
   },
   {
    "type": "software",
@@ -1013,7 +1013,7 @@
    "members": [
     "Arash Massoudieh"
    ],
-   "title": "Surrogate modeling of ASM1 using feedforward and LSTM neural networks",
+   "title": "Surrogate Modeling of ASM1 Using Feedforward and LSTM Neural Networks",
    "where": "Journal of Water Process Engineering",
    "date": "2025-12-17",
    "url": "https://doi.org/10.1016/j.jwpe.2025.109246"
