@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T10:06Z",
+ "updated": "2026-12-20T10:12Z",
  "status": {
   "publication": "ok (77)",
   "software": "ok (31)",
@@ -23,6 +23,17 @@
   "Robert Traver": "assets/img/members/traver.jpg"
  },
  "items": [
+  {
+   "type": "video",
+   "members": [
+    "Caleb Buahin"
+   ],
+   "title": "Outfall Plume 100 mg/L for 20 minutes",
+   "where": "Open-Source SWMM 6",
+   "date": "2026-12-19",
+   "url": "https://www.youtube.com/watch?v=cNjpyudxk64",
+   "thumb": "https://i.ytimg.com/vi/cNjpyudxk64/mqdefault.jpg"
+  },
   {
    "type": "video",
    "members": [
@@ -239,17 +250,6 @@
    "date": "2026-11-09",
    "url": "https://www.youtube.com/watch?v=esPUO7suueY",
    "thumb": "https://i.ytimg.com/vi/esPUO7suueY/mqdefault.jpg"
-  },
-  {
-   "type": "video",
-   "members": [
-    "Caleb Buahin"
-   ],
-   "title": "How SWMM's Dynamic Wave Solves a Time Step, With No Calculus | Rates, Slopes and the Jacobian",
-   "where": "Open-Source SWMM 6",
-   "date": "2026-11-09",
-   "url": "https://www.youtube.com/watch?v=gCwUL9JA0Xk",
-   "thumb": "https://i.ytimg.com/vi/gCwUL9JA0Xk/mqdefault.jpg"
   },
   {
    "type": "software",
