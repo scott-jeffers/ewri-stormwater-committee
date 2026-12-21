@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-20T10:12Z",
+ "updated": "2026-12-21T11:54Z",
  "status": {
-  "publication": "ok (77)",
+  "publication": "ok (76)",
   "software": "ok (31)",
-  "video": "ok (16)"
+  "video": "ok (17)"
  },
  "photos": {
   "David Sample": "assets/img/members/sample.jpg",
@@ -23,6 +23,17 @@
   "Robert Traver": "assets/img/members/traver.jpg"
  },
  "items": [
+  {
+   "type": "video",
+   "members": [
+    "Scott Jeffers"
+   ],
+   "title": "**FlowLab 3D: Sail a Boat in Your Browser ⛵**",
+   "where": "Anthropocene Engineering",
+   "date": "2026-12-21",
+   "url": "https://www.youtube.com/watch?v=fxkGOvVcFJo",
+   "thumb": "https://i.ytimg.com/vi/fxkGOvVcFJo/mqdefault.jpg"
+  },
   {
    "type": "video",
    "members": [
@@ -83,7 +94,7 @@
    "members": [
     "Caleb Buahin"
    ],
-   "title": "Sneak peek at new 3D visualiztion and editing in SWMMVis",
+   "title": "Sneak peek at new 3D visualization and editing in SWMMVis",
    "where": "Open-Source SWMM 6",
    "date": "2026-12-08",
    "url": "https://www.youtube.com/watch?v=cUS3qlEx5Tw",
@@ -987,16 +998,6 @@
    "where": "SSRN Electronic Journal",
    "date": "2026-01-01",
    "url": "https://doi.org/10.2139/ssrn.7585064"
-  },
-  {
-   "type": "publication",
-   "members": [
-    "Elizabeth Fassman-Beck"
-   ],
-   "title": "Operating Manuals for BoSL DTEC-RAD-TURB-CAM",
-   "where": "OSF Preprints",
-   "date": "2025-12-28",
-   "url": "https://osf.io/cx54j"
   },
   {
    "type": "publication",
