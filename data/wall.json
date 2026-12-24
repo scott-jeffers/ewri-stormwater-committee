@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-21T11:54Z",
+ "updated": "2026-12-24T11:35Z",
  "status": {
-  "publication": "ok (76)",
+  "publication": "ok (74)",
   "software": "ok (31)",
   "video": "ok (17)"
  },
@@ -1291,26 +1291,6 @@
    "date": "2025-07-06",
    "url": "https://www.youtube.com/watch?v=IFGUmqpwdKI",
    "thumb": "https://i.ytimg.com/vi/IFGUmqpwdKI/mqdefault.jpg"
-  },
-  {
-   "type": "publication",
-   "members": [
-    "Bridget Wadzuk"
-   ],
-   "title": "Lepidoptera abundance and diversity as a quantitative measure of ecosystem function in bioretention design",
-   "where": "Ecological Indicators",
-   "date": "2025-07-01",
-   "url": "https://doi.org/10.1016/j.ecolind.2025.113810"
-  },
-  {
-   "type": "publication",
-   "members": [
-    "Bridget Wadzuk"
-   ],
-   "title": "A Complete Water Balance of a Constructed Stormwater Wetland",
-   "where": "Water Resources Research",
-   "date": "2025-07-01",
-   "url": "https://doi.org/10.1029/2024wr039045"
   }
  ]
 }
