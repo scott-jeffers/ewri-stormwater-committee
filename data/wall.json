@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-24T11:35Z",
+ "updated": "2026-12-26T11:01Z",
  "status": {
-  "publication": "ok (74)",
+  "publication": "ok (75)",
   "software": "ok (31)",
   "video": "ok (17)"
  },
@@ -358,6 +358,16 @@
   {
    "type": "publication",
    "members": [
+    "Shirley Clark"
+   ],
+   "title": "The Invisible Infrastructure: Ensuring U.S. Federal Water Data Integrity and Continuity for a Non‐Stationary Future",
+   "where": "JAWRA Journal of the American Water Resources Association",
+   "date": "2026-08-23",
+   "url": "https://doi.org/10.1111/1752-1688.70147"
+  },
+  {
+   "type": "publication",
+   "members": [
     "Bridget Wadzuk"
    ],
    "title": "RFE-NLI: A Collaborative Approach to Advancing Sustainable Engineering Education",
@@ -406,16 +416,6 @@
    "where": "GitHub",
    "date": "2026-08-10",
    "url": "https://github.com/HydroCouple/openswmm.lab"
-  },
-  {
-   "type": "publication",
-   "members": [
-    "Shirley Clark"
-   ],
-   "title": "The Invisible Infrastructure: Ensuring U.S. Federal Water Data Integrity and Continuity for a Non‐Stationary Future",
-   "where": "JAWRA Journal of the American Water Resources Association",
-   "date": "2026-08-01",
-   "url": "https://doi.org/10.1111/1752-1688.70147"
   },
   {
    "type": "software",
@@ -891,6 +891,16 @@
   {
    "type": "publication",
    "members": [
+    "Scott Struck"
+   ],
+   "title": "Assessing aquifer recharge with 4D resistivity tomography at urban SCMs",
+   "where": "The Leading Edge",
+   "date": "2026-03-26",
+   "url": "https://doi.org/10.1190/tle-2025-1053"
+  },
+  {
+   "type": "publication",
+   "members": [
     "Ali Ebrahimian"
    ],
    "title": "Critical Source Areas for Nonpoint Source Pollution and Their Spatial Relationship with Impervious Cover in Urban Watersheds",
@@ -927,16 +937,6 @@
    "where": "Discover Applied Sciences",
    "date": "2026-03-05",
    "url": "https://doi.org/10.1007/s42452-026-08488-2"
-  },
-  {
-   "type": "publication",
-   "members": [
-    "Scott Struck"
-   ],
-   "title": "Assessing aquifer recharge with 4D resistivity tomography at urban SCMs",
-   "where": "The Leading Edge",
-   "date": "2026-03-01",
-   "url": "https://doi.org/10.1190/tle-2025-1053"
   },
   {
    "type": "publication",
@@ -1103,6 +1103,16 @@
   {
    "type": "publication",
    "members": [
+    "David Sample"
+   ],
+   "title": "Quantitative Assessment of Environmental Site Design vs. Traditional Storage‐Based Stormwater Management: Impacts on Catchment Hydrology of Minebank Run, Baltimore, MD",
+   "where": "Hydrological Processes",
+   "date": "2025-10-05",
+   "url": "https://doi.org/10.1002/hyp.70268"
+  },
+  {
+   "type": "publication",
+   "members": [
     "Angela Brackbill"
    ],
    "title": "The Long's Park Treatment Wetlands and Park Enhancement Project",
@@ -1129,16 +1139,6 @@
    "where": "Proceedings of the Water Environment Federation",
    "date": "2025-10-01",
    "url": "https://doi.org/10.2175/193864718825160088"
-  },
-  {
-   "type": "publication",
-   "members": [
-    "David Sample"
-   ],
-   "title": "Quantitative Assessment of Environmental Site Design vs. Traditional Storage‐Based Stormwater Management: Impacts on Catchment Hydrology of Minebank Run, Baltimore, MD",
-   "where": "Hydrological Processes",
-   "date": "2025-10-01",
-   "url": "https://doi.org/10.1002/hyp.70268"
   },
   {
    "type": "publication",
@@ -1280,6 +1280,16 @@
    "where": "Journal of Sustainable Water in the Built Environment",
    "date": "2025-07-24",
    "url": "https://doi.org/10.1061/jswbay.sweng-615"
+  },
+  {
+   "type": "publication",
+   "members": [
+    "Bridget Wadzuk"
+   ],
+   "title": "A Complete Water Balance of a Constructed Stormwater Wetland",
+   "where": "Water Resources Research",
+   "date": "2025-07-08",
+   "url": "https://doi.org/10.1029/2024wr039045"
   },
   {
    "type": "video",
