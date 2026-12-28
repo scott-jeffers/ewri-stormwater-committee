@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-26T11:01Z",
+ "updated": "2026-12-28T13:15Z",
  "status": {
   "publication": "ok (75)",
-  "software": "ok (31)",
+  "software": "ok (32)",
   "video": "ok (17)"
  },
  "photos": {
@@ -23,6 +23,28 @@
   "Robert Traver": "assets/img/members/traver.jpg"
  },
  "items": [
+  {
+   "type": "software",
+   "members": [
+    "Caleb Buahin"
+   ],
+   "title": "New open-source project: hydrocouple.gui.assistant",
+   "summary": "SWMMVis Assistant: an optional extension that explains, edits and runs the open model with an AI provider you choose",
+   "where": "GitHub",
+   "date": "2026-12-28",
+   "url": "https://github.com/HydroCouple/hydrocouple.gui.assistant"
+  },
+  {
+   "type": "video",
+   "members": [
+    "Caleb Buahin"
+   ],
+   "title": "Exaggerated Flood",
+   "where": "Open-Source SWMM 6",
+   "date": "2026-12-28",
+   "url": "https://www.youtube.com/watch?v=AdTTro4WyqA",
+   "thumb": "https://i.ytimg.com/vi/AdTTro4WyqA/mqdefault.jpg"
+  },
   {
    "type": "video",
    "members": [
@@ -250,17 +272,6 @@
    "date": "2026-11-09",
    "url": "https://www.youtube.com/watch?v=YIdh0FSx-cU",
    "thumb": "https://i.ytimg.com/vi/YIdh0FSx-cU/mqdefault.jpg"
-  },
-  {
-   "type": "video",
-   "members": [
-    "Caleb Buahin"
-   ],
-   "title": "Picard, Semi-Implicit and Anderson: How SWMM's Dynamic Wave Chases an Answer",
-   "where": "Open-Source SWMM 6",
-   "date": "2026-11-09",
-   "url": "https://www.youtube.com/watch?v=esPUO7suueY",
-   "thumb": "https://i.ytimg.com/vi/esPUO7suueY/mqdefault.jpg"
   },
   {
    "type": "software",
