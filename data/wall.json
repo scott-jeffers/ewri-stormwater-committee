@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-28T13:15Z",
+ "updated": "2026-12-29T12:39Z",
  "status": {
   "publication": "ok (75)",
-  "software": "ok (32)",
-  "video": "ok (17)"
+  "software": "ok (33)",
+  "video": "ok (16)"
  },
  "photos": {
   "David Sample": "assets/img/members/sample.jpg",
@@ -23,6 +23,28 @@
   "Robert Traver": "assets/img/members/traver.jpg"
  },
  "items": [
+  {
+   "type": "software",
+   "members": [
+    "Caleb Buahin"
+   ],
+   "title": "hydrocouple.gui.assistant SWMMVis Assistant 0.1.0",
+   "summary": "SWMMVis Assistant: an optional extension that explains, edits and runs the open model with an AI provider you choose",
+   "where": "GitHub release",
+   "date": "2026-12-29",
+   "url": "https://github.com/HydroCouple/hydrocouple.gui.assistant/releases/tag/v0.1.0"
+  },
+  {
+   "type": "software",
+   "members": [
+    "Scott Jeffers"
+   ],
+   "title": "saturday-swmm Saturday-SWMM 0.65.0",
+   "summary": "Free web app for SWMM storm sewer models. Run OpenSWMM 6 or EPA SWMM 5 on your own computer.",
+   "where": "GitHub release",
+   "date": "2026-12-28",
+   "url": "https://github.com/scott-jeffers/saturday-swmm/releases/tag/v0.65.0"
+  },
   {
    "type": "software",
    "members": [
@@ -99,17 +121,6 @@
    "date": "2026-12-11",
    "url": "https://www.youtube.com/watch?v=yvVkGKawK3I",
    "thumb": "https://i.ytimg.com/vi/yvVkGKawK3I/mqdefault.jpg"
-  },
-  {
-   "type": "software",
-   "members": [
-    "Scott Jeffers"
-   ],
-   "title": "saturday-swmm Saturday-SWMM 0.64.0",
-   "summary": "Free web app for SWMM storm sewer models. Run OpenSWMM 6 or EPA SWMM 5 on your own computer.",
-   "where": "GitHub release",
-   "date": "2026-12-09",
-   "url": "https://github.com/scott-jeffers/saturday-swmm/releases/tag/v0.64.0"
   },
   {
    "type": "video",
@@ -1301,17 +1312,6 @@
    "where": "Water Resources Research",
    "date": "2025-07-08",
    "url": "https://doi.org/10.1029/2024wr039045"
-  },
-  {
-   "type": "video",
-   "members": [
-    "Scott Jeffers"
-   ],
-   "title": "Texas Flooding Analysis - July 4th 2025 - USGS - NOAA",
-   "where": "Anthropocene Engineering",
-   "date": "2025-07-06",
-   "url": "https://www.youtube.com/watch?v=IFGUmqpwdKI",
-   "thumb": "https://i.ytimg.com/vi/IFGUmqpwdKI/mqdefault.jpg"
   }
  ]
 }
