@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-29T12:39Z",
+ "updated": "2026-12-31T12:24Z",
  "status": {
-  "publication": "ok (75)",
+  "publication": "ok (74)",
   "software": "ok (33)",
   "video": "ok (16)"
  },
@@ -1302,16 +1302,6 @@
    "where": "Journal of Sustainable Water in the Built Environment",
    "date": "2025-07-24",
    "url": "https://doi.org/10.1061/jswbay.sweng-615"
-  },
-  {
-   "type": "publication",
-   "members": [
-    "Bridget Wadzuk"
-   ],
-   "title": "A Complete Water Balance of a Constructed Stormwater Wetland",
-   "where": "Water Resources Research",
-   "date": "2025-07-08",
-   "url": "https://doi.org/10.1029/2024wr039045"
   }
  ]
 }
